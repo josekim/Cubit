@@ -72,8 +72,8 @@ export default defineConfig({
   },
   overrides: [
     {
-      // Runs after every story, so its `afterEach` is where the check is.
-      files: ["packages/cubit/.storybook/screenshots.ts"],
+      // These run after every story, so their `afterEach` is where the check is.
+      files: ["packages/cubit/.storybook/{screen-reader,screenshots}.ts"],
       rules: {
         "vitest/no-standalone-expect": ["error", { additionalTestBlockFunctions: ["afterEach"] }],
       },

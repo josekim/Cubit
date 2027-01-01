@@ -1,0 +1,9 @@
+- heading "12 books read." [level=2]
+- paragraph: 28 to go by December.
+- text: Books read this year
+- progressbar "Books read this year"
+- paragraph: "Steady pace: 18 books"
+- text: Behind
+- link "Log a Book":
+  - /url: "#log"
+- button "Change Goal"

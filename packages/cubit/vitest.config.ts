@@ -2,14 +2,25 @@ import { join } from "node:path";
 import panda from "@pandacss/vite";
 import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 import { playwright } from "@vitest/browser-playwright";
+import type { BrowserCommand } from "vitest/node";
 import { defineConfig } from "vitest/config";
 
-// Text looks slightly different on each operating system, so screenshots are only compared in the
-// container that made them. CI runs in it, and so does `pnpm test:visual`.
+// Text looks slightly different on each operating system, so stories are only compared with what is
+// saved in the container that made it. CI runs in it, and so does `pnpm test:visual`.
 const visual = process.env.VISUAL === "true";
 
 // WebKit is the engine inside Safari, but it isn't Safari itself.
 const browsers = ["chromium", "firefox", "webkit"] as const;
+
+// Playwright's list, because the one built into Vitest misses the name of a progress bar.
+const readAloud: BrowserCommand<[], Promise<string>> = ({ iframe }) =>
+  iframe.locator("body").ariaSnapshot();
+
+declare module "vitest/browser" {
+  interface BrowserCommands {
+    readAloud: () => Promise<string>;
+  }
+}
 
 export default defineConfig({
   test: {
@@ -45,13 +56,15 @@ export default defineConfig({
         plugins: [storybookTest({ configDir: new URL(".storybook", import.meta.url).pathname })],
         test: {
           name: "stories",
-          // Storybook turns file writing off, because this is a local server. Saving screenshots needs it.
+          // Storybook turns file writing off, because this is a local server. Saving what stories look
+          // like and say needs it, so it's only on inside the container.
           api: { allowWrite: visual },
-          setupFiles: visual ? [".storybook/screenshots.ts"] : [],
+          setupFiles: visual ? [".storybook/screen-reader.ts", ".storybook/screenshots.ts"] : [],
           browser: {
             enabled: true,
             headless: true,
             screenshotFailures: false,
+            commands: { readAloud },
             expect: {
               toMatchScreenshot: {
                 // No pixel may differ. Smoothed edges count too, or a small change to rounded corners
@@ -70,6 +83,9 @@ export default defineConfig({
               (["light", "dark"] as const).map((colorScheme) => ({
                 browser,
                 name: `${browser} (${colorScheme})`,
+                // Only one Firefox window has keyboard focus at a time. Side by side, they take it from
+                // each other, and a focus ring can be gone before its screenshot.
+                fileParallelism: browser !== "firefox",
                 provider: playwright({ contextOptions: { colorScheme } }),
               })),
             ),

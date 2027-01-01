@@ -34,9 +34,9 @@ jobs:
           # To fix a failure, run pnpm format.
           - name: format
             run: pnpm format:check
-          # Every story in Chromium, Firefox and WebKit, compared with its saved screenshots. Text looks
-          # slightly different on each system, so this runs in the container that made them. Keep its
-          # version the same as playwright in package.json, and update the screenshots along with it.
+          # Every story in Chromium, Firefox and WebKit, compared with its saved screenshots and
+          # screen reader text. Text looks slightly different on each system, so this runs in the
+          # container that made them. Keep its version the same as playwright in package.json, and update the screenshots along with it.
           - name: tests
             # Firefox only starts when the home folder belongs to the user running it.
             run: HOME=/root VISUAL=true pnpm test

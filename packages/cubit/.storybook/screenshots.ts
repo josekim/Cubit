@@ -13,6 +13,10 @@ afterEach(async ({ task }) => {
        body { height: auto !important; min-height: 0 !important }`;
   document.head.append(style);
   try {
+    // When another window takes the keyboard, focus rings disappear. Better no screenshot than a wrong one.
+    if (document.activeElement !== document.body && !document.querySelector(":focus")) {
+      throw new Error("The window lost keyboard focus, so focus rings don't show.");
+    }
     await expect(document.documentElement).toMatchScreenshot(`${task.name}-${scheme}`);
   } finally {
     style.remove();

@@ -1,0 +1,6 @@
+- button "Delete Library"
+- dialog "Delete this library?":
+  - heading "Delete this library?" [level=2]
+  - paragraph: This removes all 40 books. You can't undo it.
+  - button "Cancel"
+  - button "Delete Library"

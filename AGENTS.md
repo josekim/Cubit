@@ -6,8 +6,8 @@ tokens or a component.
 If only Chromium is installed, run `pnpm --filter cubit test --project unit --project "chromium*"`.
 
 If a story changed or you added one, run `pnpm test:visual --update`, which needs Docker, and look at
-every changed image before you commit it. Never update screenshots just to get a check to pass: a
-change you can't explain is a bug.
+every changed image and `.yml` file before you commit them. Never update them just to get a check to
+pass: a change you can't explain is a bug.
 
 ## Where things are
 
@@ -60,8 +60,8 @@ change you can't explain is a bug.
 - Set the height of anything you press with `control` or `control.compact`.
 - Never rely on color alone. Add text or an icon.
 - Write a story for each state, with a `play` function that uses it by keyboard. Every story also
-  runs axe in light and dark, and is compared with a screenshot in three browsers, so keep dates and
-  random values out of it.
+  runs axe in light and dark, and is compared with saved screenshots and screen reader text in three
+  browsers, so keep dates and random values out of it.
 - Keys and clicks in stories are simulated. When it relies on something the browser does, such as
   Escape closing a dialog, also test it with real input, as in `src/dialog.browser.test.tsx`.
 - Don't turn off a rule to get a check to pass.

@@ -14,30 +14,31 @@ pnpm exec playwright install chromium firefox webkit # once, for the browser tes
 
 ## Commands
 
-| Command               | What it does                                                                               |
-| --------------------- | ------------------------------------------------------------------------------------------ |
-| `pnpm check`          | Runs lint, types, format and tests                                                         |
-| `pnpm check:examples` | Builds Cubit, checks its size, and opens it in a Next.js app and a Vite app                |
-| `pnpm storybook`      | Opens Storybook on port 6006                                                               |
-| `pnpm test`           | Runs unit tests in Node and every story in Chromium, Firefox and WebKit, in light and dark |
-| `pnpm test:visual`    | The same, and compares every story with its saved screenshots. Needs Docker                |
-| `pnpm lint:fix`       | Fixes the lint problems that can be fixed automatically                                    |
-| `pnpm format`         | Formats every file                                                                         |
+| Command               | What it does                                                                                       |
+| --------------------- | -------------------------------------------------------------------------------------------------- |
+| `pnpm check`          | Runs lint, types, format and tests                                                                 |
+| `pnpm check:examples` | Builds Cubit, checks its size, and opens it in a Next.js app and a Vite app                        |
+| `pnpm storybook`      | Opens Storybook on port 6006                                                                       |
+| `pnpm test`           | Runs unit tests in Node and every story in Chromium, Firefox and WebKit, in light and dark         |
+| `pnpm test:visual`    | The same, and compares every story with its saved screenshots and screen reader text. Needs Docker |
+| `pnpm lint:fix`       | Fixes the lint problems that can be fixed automatically                                            |
+| `pnpm format`         | Formats every file                                                                                 |
 
 The same checks, plus a Storybook build, run on every pull request.
 
 ## Browsers
 
 Every story runs in Chromium, Firefox and WebKit, in light and dark, with accessibility checks. Its
-look is compared with the screenshots in `packages/cubit/screenshots`, and any visible change fails the
-pull request.
+look is compared with the screenshots in `packages/cubit/screenshots`, and the names and roles it gives
+screen readers with the text in `packages/cubit/screen-reader`. Any change to either fails the pull
+request.
 
 - **You didn't mean to change it:** open the failed run and download `screenshots`. It has the old
   image, the new one and the difference.
-- **You did:** run `pnpm test:visual --update`, look at the new images, and commit them.
+- **You did:** run `pnpm test:visual --update`, look at what changed, and commit it.
 
-Screenshots are only compared in the container that CI uses, because text looks slightly different on
-each system. Plain `pnpm test` skips them.
+Both are only compared in the container that CI uses, because text looks slightly different on each
+system. Plain `pnpm test` skips them.
 
 WebKit is the engine in Safari, but not Safari itself. Before a release, try these on a Mac and an
 iPhone: moving through links with Tab, which Safari skips by default, where focus goes after closing a
