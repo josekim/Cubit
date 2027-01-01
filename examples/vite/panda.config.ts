@@ -7,6 +7,8 @@ export default defineConfig({
   presets: [
     createTheme({
       fonts: { body: '"Nunito", system-ui, sans-serif' },
+      text: { md: { size: "1.125rem", lineHeight: "1.5" } },
+      controlHeight: { default: "3rem", compact: "2.5rem" },
       radii: { sm: "6px", md: "14px", lg: "20px" },
       colors: {
         page: { light: "#fbf8ff", dark: "#1a1226" },

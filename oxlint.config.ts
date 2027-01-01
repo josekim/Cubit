@@ -65,12 +65,8 @@ export default defineConfig({
     "react/button-has-type": "error",
     // Index keys mix up state when a list is reordered or filtered.
     "react/no-array-index-key": "error",
-    // Raw HTML can run injected scripts.
-    "react/no-danger": "error",
     // A component defined inside another loses its state on every render.
     "react/no-unstable-nested-components": "error",
-    // A link that opens a new tab shouldn't tell an outside site where it came from.
-    "react/jsx-no-target-blank": "error",
     "react/jsx-no-useless-fragment": "error",
     "react/self-closing-comp": "error",
   },

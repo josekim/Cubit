@@ -18,9 +18,16 @@ test("a theme only changes the colors it names", () => {
   const accent = { light: "#7a3fb8", dark: "#c9a2f2" };
   const theme = createTheme({ colors: { accent } });
 
-  expect(theme.theme.extend.tokens).toEqual({ fonts: {}, radii: {} });
-  expect(theme.theme.extend.semanticTokens.colors).toEqual({
-    accent: { DEFAULT: { value: { base: accent.light, _dark: accent.dark } } },
+  expect(theme.theme.extend.tokens).toEqual({
+    fonts: {},
+    radii: {},
+    fontSizes: {},
+    lineHeights: {},
+  });
+  expect(theme.theme.extend.semanticTokens).toEqual({
+    colors: {
+      accent: { DEFAULT: { value: { base: accent.light, _dark: accent.dark } } },
+    },
   });
 });
 

@@ -1,3 +1,8 @@
 packages:
   - packages/*
   - examples/*
+
+# A hacked release is usually found within days, so new versions wait three (in minutes).
+minimumReleaseAge: 4320
+# No dependency may run a script when it's installed. Add one here only if it can't work without.
+onlyBuiltDependencies: []

@@ -1,5 +1,6 @@
 import { defineSemanticTokens, defineTextStyles, defineTokens } from "@pandacss/dev";
 import { colors, toColorTokens } from "./colors.ts";
+import { toControlHeights } from "./control-heights.ts";
 
 // Panda only checks a property once it has tokens, so every kind of value needs at least one.
 // Like the colors, these values are the prototype's proposal and easy to replace.
@@ -74,13 +75,7 @@ export const tokens = defineTokens({
 
 export const semanticTokens = defineSemanticTokens({
   colors: toColorTokens(colors),
-  sizes: {
-    // Heights for anything you press. Compact grows back on a touch screen.
-    control: {
-      DEFAULT: { value: "2.75rem" },
-      compact: { value: { base: "2.25rem", _touch: "2.75rem" } },
-    },
-  },
+  sizes: { control: toControlHeights({ default: "2.75rem", compact: "2.25rem" }) },
   borders: {
     none: { value: "none" },
     subtle: { value: "1px solid {colors.border}" },

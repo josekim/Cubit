@@ -10,7 +10,7 @@ export default function Page() {
           <styled.h1 css={{ textStyle: "xl", fontWeight: "strong" }}>Cubit in Next.js</styled.h1>
           <styled.a
             href="#main"
-            css={{ bg: "accent", color: "onAccent", p: "3", borderRadius: "md" }}
+            css={{ bg: "accent", color: "onAccent", p: "3", minH: "control", borderRadius: "md" }}
           >
             A link in the accent color
           </styled.a>

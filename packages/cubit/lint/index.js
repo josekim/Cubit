@@ -19,7 +19,7 @@ const styledElements = `
  * `defineConfig({ extends: [cubit], settings: cubit.settings })`
  */
 const config = {
-  plugins: ["jsx-a11y"],
+  plugins: ["jsx-a11y", "react"],
   jsPlugins: [
     fileURLToPath(new URL("plugin.js", import.meta.url)),
     fileURLToPath(import.meta.resolve("@pandacss/eslint-plugin/oxlint")),
@@ -68,6 +68,16 @@ const config = {
 
     "cubit/no-focus-removal": "error",
     "cubit/no-raw-color": "error",
+
+    // Ways to run injected scripts.
+    "no-eval": "error",
+    "no-implied-eval": "error",
+    "no-new-func": "error",
+    "react/no-danger": "error",
+    "react/jsx-no-script-url": "error",
+    // A framed page can do less to this one, and a new tab can't see where it came from.
+    "react/iframe-missing-sandbox": "error",
+    "react/jsx-no-target-blank": "error",
 
     // Styles that Panda would silently leave out of the CSS.
     "@pandacss/file-not-included": "error",

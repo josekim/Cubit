@@ -43,3 +43,14 @@ tokens or a component.
 - Write a story for each state, with a `play` function that uses it by keyboard. Every story also
   runs axe in light and dark.
 - Don't turn off a rule to get a check to pass.
+
+## Security
+
+- Never render raw HTML or use `eval`. Show untrusted text as `children`, which React escapes.
+- React blocks `javascript:` links. Any other place a URL goes, such as `window.open`, needs its own
+  check for `http:` or `https:`.
+- Don't add inline `<style>` or `<script>` tags, because a strict content security policy blocks
+  them. Base UI's ScrollArea, Select and PasswordField add one, so if you use those, give the app a
+  way to pass its nonce to Base UI's `CSPProvider`.
+- A new runtime dependency needs a stated reason in the pull request.
+- Never put secrets, private data or anything church-branded in this repo. It's public.

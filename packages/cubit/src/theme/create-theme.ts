@@ -1,13 +1,20 @@
 import { type Colors, colors, toColorTokens } from "./colors.ts";
 import { findContrastProblems } from "./contrast.ts";
+import { toControlHeights } from "./control-heights.ts";
 
 export type { ColorName, ThemeColor } from "./colors.ts";
+
+type TextSize = "sm" | "md" | "lg" | "xl" | "2xl" | "3xl";
 
 export interface Theme {
   /** Each color needs a light and a dark value. The ones left out keep Cubit's. */
   colors?: Partial<Colors>;
   /** CSS font stacks. The app loads the fonts itself. */
   fonts?: { body?: string; mono?: string };
+  /** Text sizes, each with its line height. Use rem, so they follow the reader's own setting. */
+  text?: Partial<Record<TextSize, { size: string; lineHeight: string }>>;
+  /** Heights of the things you press. Compact grows to the default one on a touch screen. */
+  controlHeight?: { default: string; compact: string };
   /** Corner sizes, as CSS lengths. */
   radii?: { sm?: string; md?: string; lg?: string };
 }
@@ -32,12 +39,25 @@ export function createTheme(theme: Theme) {
     );
   }
 
+  const text = Object.entries(theme.text ?? {});
+  const { controlHeight } = theme;
+
   return {
     name: "cubit-theme",
     theme: {
       extend: {
-        tokens: { fonts: toTokens(theme.fonts), radii: toTokens(theme.radii) },
-        semanticTokens: { colors: toColorTokens(theme.colors ?? {}) },
+        tokens: {
+          fonts: toTokens(theme.fonts),
+          radii: toTokens(theme.radii),
+          fontSizes: toTokens(Object.fromEntries(text.map(([name, { size }]) => [name, size]))),
+          lineHeights: toTokens(
+            Object.fromEntries(text.map(([name, { lineHeight }]) => [name, lineHeight])),
+          ),
+        },
+        semanticTokens: {
+          colors: toColorTokens(theme.colors ?? {}),
+          ...(controlHeight && { sizes: { control: toControlHeights(controlHeight) } }),
+        },
       },
     },
   };

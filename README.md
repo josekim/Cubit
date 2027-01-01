@@ -49,7 +49,7 @@ short:
 3. Extend `cubit/lint` in `oxlint.config.ts`.
 4. Run `tsc` and `oxlint` in CI, because a Vite build checks neither.
 
-For its own look, an app passes its colors, fonts and corners to `createTheme`. Anything left out keeps
+For its own look, an app passes its colors, fonts, text sizes, control heights and corners to `createTheme`. Anything left out keeps
 Cubit's value. See [the Vite example](examples/vite/panda.config.ts).
 
 ```ts
@@ -60,3 +60,21 @@ export default defineConfig({
   presets: [createTheme({ colors: { focus: { light: "#5f25b0", dark: "#d0b2ff" } } })],
 });
 ```
+
+An app that only has a light look sets `data-theme="light"` on `<html>`, so that dark mode doesn't mix in.
+
+An app that already has global styles moves them into a layer, or they override Cubit's: a plain
+`button { color: inherit }` beats every color Cubit sets on a button.
+
+```css
+@layer reset, base, app, tokens, recipes, utilities;
+@import "./app.css" layer(app);
+```
+
+## Security
+
+- Cubit works with a strict content security policy. It adds no inline styles or scripts, and CI checks
+  that in both example apps.
+- The shared lint setup blocks raw HTML, `eval` and `javascript:` links.
+- Install scripts are off, new releases of a dependency wait three days, and CI fails on known serious
+  vulnerabilities.

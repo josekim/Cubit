@@ -2,11 +2,12 @@ import type { ComponentProps, ElementType } from "react";
 
 /**
  * The props a Cubit component passes on to its root element. Styling is left out, so an app
- * changes how a component looks through its variants and can't undo its contrast or focus ring.
+ * changes how a component looks through its variants and can't undo its contrast or focus ring. Raw
+ * HTML is left out because it can run injected scripts.
  */
 export type RootProps<Root extends ElementType> = Omit<
   ComponentProps<Root>,
-  "as" | "asChild" | "className" | "css" | "style" | "unstyled"
+  "as" | "asChild" | "className" | "css" | "dangerouslySetInnerHTML" | "style" | "unstyled"
 >;
 
 /**
