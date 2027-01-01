@@ -1,0 +1,28 @@
+{
+  "name": "cubit-workspace",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "check": "pnpm lint && pnpm typecheck && pnpm format:check && pnpm test",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "typecheck": "tsc --noEmit",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "test": "pnpm -r test",
+    "storybook": "pnpm --filter cubit storybook",
+    "build-storybook": "pnpm --filter cubit build-storybook"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "oxfmt": "^0.85.0",
+    "oxlint": "^1.100.0",
+    "oxlint-tsgolint": "^7.1.2000",
+    "typescript": "^7.1.2"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "packageManager": "pnpm@10.28.0"
+}
