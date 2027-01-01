@@ -1,0 +1,52 @@
+name: Checks
+
+on:
+  pull_request:
+  # Also run on main, so a broken main is visible and its dependency cache is shared.
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A new push makes the previous run on the same branch pointless.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    # Each runs as its own job, all at the same time. Branch protection refers to them by name,
+    # so renaming one means updating that setting.
+    name: ${{ matrix.name }}
+    strategy:
+      # One failing shouldn't hide the results of the others.
+      fail-fast: false
+      matrix:
+        include:
+          - name: lint
+            run: pnpm lint
+          - name: typescript
+            run: pnpm typecheck
+          # To fix a failure, run pnpm format.
+          - name: format
+            run: pnpm format:check
+          - name: tests
+            run: pnpm test
+            browser: true
+          - name: storybook
+            run: pnpm build-storybook
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      # Uses the pnpm version in package.json.
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - if: matrix.browser
+        run: pnpm --filter cubit exec playwright install --with-deps --only-shell chromium
+      - run: ${{ matrix.run }}

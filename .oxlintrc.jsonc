@@ -1,0 +1,67 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "eslint",
+    "typescript",
+    "unicorn",
+    "oxc",
+    "import",
+    "promise",
+    "react",
+    "jsx-a11y",
+    "vitest",
+  ],
+  "options": {
+    // Uses TypeScript itself, for the rules that need to know types.
+    "typeAware": true,
+    // Warnings fail too, so they don't pile up.
+    "denyWarnings": true,
+    "reportUnusedDisableDirectives": "error",
+  },
+  // Correctness includes the React Compiler rules.
+  "categories": { "correctness": "error", "suspicious": "error" },
+  "rules": {
+    // No one-liners: always use braces.
+    "curly": ["error", "all"],
+    "no-nested-ternary": "error",
+    "eqeqeq": "error",
+    // Leftover debug logs. Real problems go to console.error or console.warn.
+    "no-console": ["error", { "allow": ["error", "warn"] }],
+    // Use async/await with try/catch instead.
+    "promise/prefer-await-to-then": "error",
+
+    "typescript/no-explicit-any": "error",
+    "typescript/consistent-type-imports": "error",
+    "typescript/no-misused-promises": "error",
+    // Returning a promise inside try without await skips the catch.
+    "typescript/return-await": ["error", "error-handling-correctness-only"],
+    "typescript/only-throw-error": "error",
+    // A switch over a union must handle every case.
+    "typescript/switch-exhaustiveness-check": "error",
+    // Checks that can never matter, going by the types.
+    "typescript/no-unnecessary-condition": "error",
+    "typescript/no-deprecated": "error",
+
+    // The JSX transform handles this.
+    "react/react-in-jsx-scope": "off",
+    "react/rules-of-hooks": "error",
+    // Without a type, a button inside a form submits it.
+    "react/button-has-type": "error",
+    // Index keys mix up state when a list is reordered or filtered.
+    "react/no-array-index-key": "error",
+    // Raw HTML can run injected scripts.
+    "react/no-danger": "error",
+    // A component defined inside another loses its state on every render.
+    "react/no-unstable-nested-components": "error",
+    // A link that opens a new tab shouldn't tell an outside site where it came from.
+    "react/jsx-no-target-blank": "error",
+    "react/jsx-no-useless-fragment": "error",
+    "react/self-closing-comp": "error",
+
+    // Everything clickable should also work with a keyboard and a screen reader.
+    "jsx-a11y/anchor-is-valid": "error",
+    "jsx-a11y/click-events-have-key-events": "error",
+    "jsx-a11y/label-has-associated-control": "error",
+    "jsx-a11y/no-static-element-interactions": "error",
+  },
+}
