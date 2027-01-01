@@ -5,12 +5,16 @@ import { colors, toColorTokens } from "./colors.ts";
 // Like the colors, these values are the prototype's proposal and easy to replace.
 // Lengths are in rem, so they follow the reader's text size.
 export const tokens = defineTokens({
-  // Multiples of 4px.
+  // Each step is 4px, with half steps for tight spots: 0.5 is 2px and 1.5 is 6px.
   spacing: {
     0: { value: "0rem" },
+    0.5: { value: "0.125rem" },
     1: { value: "0.25rem" },
+    1.5: { value: "0.375rem" },
     2: { value: "0.5rem" },
+    2.5: { value: "0.625rem" },
     3: { value: "0.75rem" },
+    3.5: { value: "0.875rem" },
     4: { value: "1rem" },
     6: { value: "1.5rem" },
     8: { value: "2rem" },

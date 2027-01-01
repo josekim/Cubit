@@ -20,6 +20,8 @@ tokens or a component.
   to an app.
 - Take props from `RootProps<"button">`, and put `className` after `{...props}`. Apps can't restyle
   a component, so its contrast and focus ring stay intact.
+- For a dialog, menu or anything else with hard keyboard behavior, use `@base-ui/react` and style its
+  parts. Do hover, layout and simple motion in CSS.
 - Use only the color names in `colors.ts`. To put a color on a new background, add the pairing to
   `contrast.ts`.
 - Add `"use client"` only to a file that needs state, effects or event handlers of its own.
@@ -34,6 +36,8 @@ tokens or a component.
   leaving out the label is a type error.
 - If it renders a native control, add it to the jsx-a11y `components` in `lint/index.js`, such as
   `Button: "button"`, so apps are told about a missing label.
+- Once a component replaces an HTML element, have `cubit/lint` reject that element and name the
+  component to use instead.
 - Set the height of anything you press with `control` or `control.compact`.
 - Never rely on color alone. Add text or an icon.
 - Write a story for each state, with a `play` function that uses it by keyboard. Every story also

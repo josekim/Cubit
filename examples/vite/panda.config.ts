@@ -3,7 +3,7 @@ import { createTheme } from "cubit/theme";
 
 export default defineConfig({
   designSystem: "cubit",
-  // This app has its own look. The build fails if its colors are too hard to read.
+  // This app has its own look. The build warns if its colors are too hard to read.
   presets: [
     createTheme({
       fonts: { body: '"Nunito", system-ui, sans-serif' },

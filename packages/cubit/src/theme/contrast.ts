@@ -27,13 +27,10 @@ const pairs: { minimum: 4.5 | 3; foreground: ColorName[]; background: ColorName[
   },
 ];
 
+const canMeasure = (color: string) => /^#[\da-f]{6}$/i.test(color);
+
 /** WCAG relative luminance, from 0 for black to 1 for white. */
 function luminance(hex: string) {
-  if (!/^#[\da-f]{6}$/i.test(hex)) {
-    throw new Error(
-      `Cubit colors are written as #rrggbb, so their contrast can be checked: ${hex}`,
-    );
-  }
   const channel = (start: number) => {
     const value = Number.parseInt(hex.slice(start, start + 2), 16) / 255;
     return value <= 0.040_45 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
@@ -47,18 +44,24 @@ export function contrastRatio(a: string, b: string) {
   return (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05);
 }
 
-/** One line for every pairing that is too close, in light and in dark. */
+/** One line for every pairing that is too close or can't be measured, in light and in dark. */
 export function findContrastProblems(colors: Colors) {
   const problems: string[] = [];
   for (const { minimum, foreground, background } of pairs) {
     for (const mode of ["light", "dark"] as const) {
       for (const front of foreground) {
         for (const back of background) {
-          const ratio = contrastRatio(colors[front][mode], colors[back][mode]);
+          const pairing = `${mode}: ${front} on ${back}`;
+          const [frontColor, backColor] = [colors[front][mode], colors[back][mode]];
+          if (!canMeasure(frontColor) || !canMeasure(backColor)) {
+            problems.push(`${pairing} can't be measured, because it isn't written as #rrggbb`);
+            continue;
+          }
+          const ratio = contrastRatio(frontColor, backColor);
           if (ratio < minimum) {
             // Rounded down, so 4.49 doesn't read as a passing 4.5.
             const shown = Math.floor(ratio * 100) / 100;
-            problems.push(`${mode}: ${front} on ${back} is ${shown}, needs ${minimum}`);
+            problems.push(`${pairing} is ${shown}, needs ${minimum}`);
           }
         }
       }

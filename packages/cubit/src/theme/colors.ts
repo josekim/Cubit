@@ -1,4 +1,4 @@
-/** Written as #rrggbb. Only `backdrop` may add transparency, as #rrggbbaa. */
+/** Any CSS color, though contrast is only measured for ones written as #rrggbb. */
 export interface ThemeColor {
   light: string;
   dark: string;

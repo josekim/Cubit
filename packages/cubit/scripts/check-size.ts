@@ -1,3 +1,7 @@
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { build } from "vite";
 
@@ -10,6 +14,9 @@ const DEFAULT_BUDGET = 3000;
 
 /** For components that need more, such as a dialog, which brings its focus handling along. */
 const budgets: Record<string, number> = {};
+
+/** For all of Cubit's CSS. An app that turns on Panda's `optimize` gets less than this. */
+const CSS_BUDGET = 5000;
 
 const ENTRY = "virtual:size-check";
 
@@ -55,5 +62,13 @@ for (const name of components) {
   failed ||= over;
   process.stdout.write(`${over ? "✗" : "✓"} ${name}: ${size} of ${budget} bytes\n`);
 }
+
+const cssFile = join(mkdtempSync(join(tmpdir(), "cubit-")), "cubit.css");
+execFileSync("panda", ["cssgen", "--minify", "--outfile", cssFile]);
+const cssSize = gzipSync(readFileSync(cssFile)).length;
+failed ||= cssSize > CSS_BUDGET;
+process.stdout.write(
+  `${cssSize > CSS_BUDGET ? "✗" : "✓"} CSS: ${cssSize} of ${CSS_BUDGET} bytes\n`,
+);
 
 process.exitCode = failed ? 1 : 0;

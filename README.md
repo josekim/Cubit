@@ -29,7 +29,7 @@ The same checks, plus a Storybook build, run on every pull request.
 
 | For people who…             | Cubit…                                                                                                         |
 | --------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| need readable contrast      | tests every color pairing in light and dark, and fails an app's build if its theme is too hard to read         |
+| need readable contrast      | tests every color pairing in light and dark, and warns when an app's own theme is too hard to read             |
 | use a keyboard              | puts one focus ring on every element, including the app's own, and lint stops it from being removed            |
 | use a screen reader         | lints for missing labels, alt text and keyboard handlers, on `styled.*` elements too                           |
 | are sensitive to motion     | turns off animations and transitions when the device asks for it                                               |

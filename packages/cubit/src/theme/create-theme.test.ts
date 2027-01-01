@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import { colors } from "./colors.ts";
 import { contrastRatio, findContrastProblems } from "./contrast.ts";
 import { createTheme } from "./create-theme.ts";
@@ -24,8 +24,15 @@ test("a theme only changes the colors it names", () => {
   });
 });
 
-test("a theme that is hard to read is refused, even in only one mode", () => {
-  expect(() =>
-    createTheme({ colors: { "text.muted": { light: "#565e6c", dark: "#565e6c" } } }),
-  ).toThrow(/dark: text\.muted on page is 2\.\d+, needs 4\.5/);
+test("a theme that is hard to read gets a warning, even for only one mode", () => {
+  const warn = vi.spyOn(console, "warn").mockReturnValue();
+
+  createTheme({ colors: { "text.muted": { light: "#565e6c", dark: "#565e6c" } } });
+  expect(warn).toHaveBeenCalledWith(
+    expect.stringMatching(/dark: text\.muted on page is 2\.\d+, needs 4\.5/),
+  );
+  expect(warn).not.toHaveBeenCalledWith(expect.stringContaining("light:"));
+
+  createTheme({ colors: { text: { light: "oklch(0.2 0 0)", dark: "#ffffff" } } });
+  expect(warn).toHaveBeenLastCalledWith(expect.stringContaining("can't be measured"));
 });

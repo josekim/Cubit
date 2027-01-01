@@ -12,7 +12,7 @@ export default defineConfig({
     lib: { entry: ["src/index.ts", "src/theme/create-theme.ts"], formats: ["es"] },
     rolldownOptions: {
       // styled-system ships next to dist, so Cubit and the app share one copy.
-      external: [/^react/, /styled-system/],
+      external: [/^react/, /^@base-ui/, /styled-system/],
       // One file in, one file out. Unused components drop out of an app, and 'use client' stays on
       // only the files that have it.
       output: { preserveModules: true, preserveModulesRoot: "src", entryFileNames: "[name].js" },

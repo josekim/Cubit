@@ -21,13 +21,15 @@ function toTokens(values: Record<string, string | undefined> = {}) {
 }
 
 /**
- * A Panda preset that gives an app its own look. It throws when two colors are too close to read,
- * so a theme that would break accessibility fails the app's build.
+ * A Panda preset that gives an app its own look. Cubit only guarantees contrast for its own colors,
+ * so this warns when the theme's are too close to read, and leaves the decision to its author.
  */
 export function createTheme(theme: Theme) {
   const problems = findContrastProblems({ ...colors, ...theme.colors });
   if (problems.length > 0) {
-    throw new Error(`This theme's colors are too close to read:\n- ${problems.join("\n- ")}`);
+    console.warn(
+      `Cubit: this theme has colors that may be hard to read:\n- ${problems.join("\n- ")}`,
+    );
   }
 
   return {
