@@ -1,5 +1,5 @@
 import { StrictMode, useState } from "react";
-import { hydrateRoot } from "react-dom/client";
+import { hydrateRoot, type Root } from "react-dom/client";
 import { expect, fn, screen } from "storybook/test";
 import preview from "../.storybook/preview";
 import { styled } from "../styled-system/jsx/index.js";
@@ -92,18 +92,21 @@ export const Long = meta.story({
   },
 });
 
+let hydrated: Root | undefined;
+
 /** Starts open on a page that came from the server. */
 export const OpenAtOnce = meta.story({
   render: () => <div data-testid="page" />,
+  // Cleans up afterwards instead of at the end of `play`, so the screenshot shows the dialog.
+  beforeEach: () => () => hydrated?.unmount(),
   play: async ({ canvas }) => {
     const page = canvas.getByTestId("page");
     const onRecoverableError = fn();
-    const root = hydrateRoot(page, <Dialog open onClose={onClose} title="Welcome back." />, {
+    hydrated = hydrateRoot(page, <Dialog open onClose={onClose} title="Welcome back." />, {
       onRecoverableError,
     });
     const dialog = await screen.findByRole("dialog", { name: "Welcome back." });
     await expect(dialog.matches(":modal")).toBe(true);
     await expect(onRecoverableError).not.toHaveBeenCalled();
-    root.unmount();
   },
 });

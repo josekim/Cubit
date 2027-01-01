@@ -72,6 +72,13 @@ export default defineConfig({
   },
   overrides: [
     {
+      // Runs after every story, so its `afterEach` is where the check is.
+      files: ["packages/cubit/.storybook/screenshots.ts"],
+      rules: {
+        "vitest/no-standalone-expect": ["error", { additionalTestBlockFunctions: ["afterEach"] }],
+      },
+    },
+    {
       // The components that the rule points to.
       files: ["packages/cubit/src/{button,dialog,progress}.tsx"],
       rules: { "cubit/prefer-component": "off" },

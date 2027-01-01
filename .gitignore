@@ -9,3 +9,4 @@ coverage/
 styled-system/
 .next/
 next-env.d.ts
+.vitest/
