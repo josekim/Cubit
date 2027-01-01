@@ -10,19 +10,23 @@ export default defineConfig({
         test: {
           name: "unit",
           environment: "node",
-          include: ["src/**/*.test.{ts,tsx}"],
+          include: ["{src,lint}/**/*.test.{ts,tsx}"],
         },
       },
       {
-        // Runs every story in a real browser, with accessibility checks.
+        // Runs every story in a real browser, once in light and once in dark, with accessibility
+        // checks. A color can pass in one and fail in the other.
         plugins: [storybookTest({ configDir: new URL(".storybook", import.meta.url).pathname })],
         test: {
           name: "stories",
           browser: {
             enabled: true,
             headless: true,
-            provider: playwright(),
-            instances: [{ browser: "chromium" }],
+            instances: (["light", "dark"] as const).map((colorScheme) => ({
+              browser: "chromium",
+              name: `stories (${colorScheme})`,
+              provider: playwright({ contextOptions: { colorScheme } }),
+            })),
           },
         },
       },

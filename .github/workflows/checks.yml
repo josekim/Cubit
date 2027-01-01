@@ -6,6 +6,9 @@ on:
   push:
     branches: [main]
 
+env:
+  NEXT_TELEMETRY_DISABLED: 1
+
 permissions:
   contents: read
 
@@ -36,6 +39,10 @@ jobs:
             browser: true
           - name: storybook
             run: pnpm build-storybook
+          # Builds the package, checks its size, and opens it in real Next.js and Vite apps.
+          - name: examples
+            run: pnpm check:examples
+            browser: true
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -48,5 +55,5 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - if: matrix.browser
-        run: pnpm --filter cubit exec playwright install --with-deps --only-shell chromium
+        run: pnpm exec playwright install --with-deps --only-shell chromium
       - run: ${{ matrix.run }}

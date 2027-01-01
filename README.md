@@ -1,24 +1,62 @@
 # Cubit
 
-A personal React design system. It has no components yet, only the tooling.
+A personal React design system, built on [Panda CSS](https://panda-css.com). The foundation is in
+place: tokens, themes, accessibility rules and the package build. The components come next.
 
 ## Setup
 
-Needs Node 22.12 or newer and pnpm.
+Needs Node 22.18 or newer and pnpm.
 
 ```sh
 pnpm install
-pnpm --filter cubit exec playwright install chromium # once, for the story tests
+pnpm exec playwright install chromium # once, for the browser tests
 ```
 
 ## Commands
 
-| Command          | What it does                                                          |
-| ---------------- | --------------------------------------------------------------------- |
-| `pnpm check`     | Runs lint, types, format and tests                                    |
-| `pnpm storybook` | Opens Storybook on port 6006                                          |
-| `pnpm test`      | Runs unit tests in Node and every story in Chromium, with a11y checks |
-| `pnpm lint:fix`  | Fixes the lint problems that can be fixed automatically               |
-| `pnpm format`    | Formats every file                                                    |
+| Command               | What it does                                                                |
+| --------------------- | --------------------------------------------------------------------------- |
+| `pnpm check`          | Runs lint, types, format and tests                                          |
+| `pnpm check:examples` | Builds Cubit, checks its size, and opens it in a Next.js app and a Vite app |
+| `pnpm storybook`      | Opens Storybook on port 6006                                                |
+| `pnpm test`           | Runs unit tests in Node and every story in Chromium, in light and dark      |
+| `pnpm lint:fix`       | Fixes the lint problems that can be fixed automatically                     |
+| `pnpm format`         | Formats every file                                                          |
 
 The same checks, plus a Storybook build, run on every pull request.
+
+## What Cubit takes care of
+
+| For people who…             | Cubit…                                                                                                         |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| need readable contrast      | tests every color pairing in light and dark, and fails an app's build if its theme is too hard to read         |
+| use a keyboard              | puts one focus ring on every element, including the app's own, and lint stops it from being removed            |
+| use a screen reader         | lints for missing labels, alt text and keyboard handlers, on `styled.*` elements too                           |
+| are sensitive to motion     | turns off animations and transitions when the device asks for it                                               |
+| use dark mode               | follows the device, unless `data-theme="light"` or `data-theme="dark"` is set on `<html>`                      |
+| have trouble hitting things | uses 44px controls, grows compact ones back on touch screens, and fails stories with targets smaller than 24px |
+
+Automatic checks find only part of the problems. Try each new component with a keyboard and a screen
+reader too.
+
+## Using Cubit in an app
+
+[`examples/next`](examples/next) and [`examples/vite`](examples/vite) are complete, small setups. In
+short:
+
+1. Set `designSystem: "cubit"` in `panda.config.ts`, and add Panda's PostCSS or Vite plugin.
+2. Put `@layer reset, base, tokens, recipes, utilities;` in the main CSS file.
+3. Extend `cubit/lint` in `oxlint.config.ts`.
+4. Run `tsc` and `oxlint` in CI, because a Vite build checks neither.
+
+For its own look, an app passes its colors, fonts and corners to `createTheme`. Anything left out keeps
+Cubit's value. See [the Vite example](examples/vite/panda.config.ts).
+
+```ts
+import { createTheme } from "cubit/theme";
+
+export default defineConfig({
+  designSystem: "cubit",
+  presets: [createTheme({ colors: { focus: { light: "#5f25b0", dark: "#d0b2ff" } } })],
+});
+```

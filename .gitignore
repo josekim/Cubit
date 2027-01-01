@@ -6,3 +6,6 @@ coverage/
 *.log
 .DS_Store
 .env*
+styled-system/
+.next/
+next-env.d.ts
