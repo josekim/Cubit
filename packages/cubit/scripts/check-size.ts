@@ -6,7 +6,10 @@ import { build } from "vite";
  * It counts gzipped bytes after minifying, without React, which the app already has. Most of a
  * component's first kilobyte is shared with the next one. Run `pnpm build` first.
  */
-const BUDGET = 3000;
+const DEFAULT_BUDGET = 3000;
+
+/** For components that need more, such as a dialog, which brings its focus handling along. */
+const budgets: Record<string, number> = {};
 
 const ENTRY = "virtual:size-check";
 
@@ -47,9 +50,10 @@ if (unused.trim() !== "") {
 
 for (const name of components) {
   const size = gzipSync(await bundle(`export { ${name} } from "cubit";`)).length;
-  const over = size > BUDGET;
+  const budget = budgets[name] ?? DEFAULT_BUDGET;
+  const over = size > budget;
   failed ||= over;
-  process.stdout.write(`${over ? "✗" : "✓"} ${name}: ${size} of ${BUDGET} bytes\n`);
+  process.stdout.write(`${over ? "✗" : "✓"} ${name}: ${size} of ${budget} bytes\n`);
 }
 
 process.exitCode = failed ? 1 : 0;
