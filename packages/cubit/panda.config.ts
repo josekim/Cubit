@@ -20,16 +20,14 @@ export default defineConfig({
   conditions: {
     extend: {
       // Follows the device unless data-theme on <html> says otherwise, so dark mode needs no script.
+      // On any other element, data-theme sets the theme of that part of the page.
       dark: {
         "@media (prefers-color-scheme: dark)": { ":root:not([data-theme=light]) &": "@slot" },
-        ":root[data-theme=dark] &": "@slot",
+        "[data-theme=dark] &": "@slot",
       },
+      light: "[data-theme=light] &",
       // A finger needs a bigger target than a mouse does.
       touch: "@media (pointer: coarse)",
-      light: {
-        "@media (prefers-color-scheme: light)": { ":root:not([data-theme=dark]) &": "@slot" },
-        ":root[data-theme=light] &": "@slot",
-      },
     },
   },
   theme: {

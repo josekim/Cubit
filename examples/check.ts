@@ -10,7 +10,7 @@ import { chromium } from "playwright";
  * builds them first.
  */
 const apps = [
-  { name: "next", port: 4310, text: "16px", page: ["rgb(255, 255, 255)", "rgb(21, 23, 28)"] },
+  { name: "next", port: 4310, text: "16px", page: ["rgb(255, 255, 255)", "rgb(12, 10, 9)"] },
   // This one brings its own theme.
   { name: "vite", port: 4311, text: "18px", page: ["rgb(251, 248, 255)", "rgb(26, 18, 38)"] },
 ];

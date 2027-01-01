@@ -27,14 +27,14 @@ The same checks, plus a Storybook build, run on every pull request.
 
 ## What Cubit takes care of
 
-| For people who…             | Cubit…                                                                                                         |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| need readable contrast      | tests every color pairing in light and dark, and warns when an app's own theme is too hard to read             |
-| use a keyboard              | puts one focus ring on every element, including the app's own, and lint stops it from being removed            |
-| use a screen reader         | lints for missing labels, alt text and keyboard handlers, on `styled.*` elements too                           |
-| are sensitive to motion     | turns off animations and transitions when the device asks for it                                               |
-| use dark mode               | follows the device, unless `data-theme="light"` or `data-theme="dark"` is set on `<html>`                      |
-| have trouble hitting things | uses 44px controls, grows compact ones back on touch screens, and fails stories with targets smaller than 24px |
+| For people who…             | Cubit…                                                                                                          |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| need readable contrast      | tests every color pairing in light and dark, and warns when an app's own theme is too hard to read              |
+| use a keyboard              | puts one focus ring on every element, including the app's own, and lint stops it from being removed             |
+| use a screen reader         | lints for missing labels, alt text and keyboard handlers, on `styled.*` elements too                            |
+| are sensitive to motion     | turns off animations and transitions when the device asks for it                                                |
+| use dark mode               | follows the device, unless `data-theme="light"` or `data-theme="dark"` is set on `<html>`, or on just one panel |
+| have trouble hitting things | uses 44px controls, grows compact ones back on touch screens, and fails stories with targets smaller than 24px  |
 
 Automatic checks find only part of the problems. Try each new component with a keyboard and a screen
 reader too.
@@ -48,6 +48,10 @@ short:
 2. Put `@layer reset, base, tokens, recipes, utilities;` in the main CSS file.
 3. Extend `cubit/lint` in `oxlint.config.ts`.
 4. Run `tsc` and `oxlint` in CI, because a Vite build checks neither.
+
+The default look is warm neutrals, near-black buttons and big rounded panels, in Archivo. Cubit
+doesn't ship the font, so load it in the app, for example with `next/font`, and pass it on:
+`createTheme({ fonts: { body: "var(--font-archivo), Arial, sans-serif" } })`.
 
 For its own look, an app passes its colors, fonts, text sizes, control heights and corners to `createTheme`. Anything left out keeps
 Cubit's value. See [the Vite example](examples/vite/panda.config.ts).

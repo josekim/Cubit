@@ -8,9 +8,8 @@ const root = css({
   zIndex: "skipLink",
   p: "3",
   borderRadius: "md",
-  bg: "surface",
-  color: "accent.text",
-  boxShadow: "overlay",
+  bg: "accent",
+  color: "onAccent",
   // Off screen, not hidden, so the keyboard can still reach it.
   "&:not(:focus)": { transform: "translateY(-200%)" },
 });

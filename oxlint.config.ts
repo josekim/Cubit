@@ -35,8 +35,8 @@ export default defineConfig({
     // Compares paths with the folder oxlint runs in, so it's wrong here. Cubit includes all of src.
     "@pandacss/file-not-included": "off",
 
-    // A stylesheet has nothing to assign.
-    "import/no-unassigned-import": ["error", { allow: ["**/*.css"] }],
+    // A stylesheet or font has nothing to assign.
+    "import/no-unassigned-import": ["error", { allow: ["**/*.css", "@fontsource-variable/*"] }],
     // No one-liners: always use braces.
     curly: ["error", "all"],
     "no-nested-ternary": "error",

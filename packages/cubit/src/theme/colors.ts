@@ -5,69 +5,89 @@ export interface ThemeColor {
 }
 
 /**
- * Every color in Cubit, named by job. The values are the prototype's proposal, so replace them
- * freely: `pnpm test` checks the contrast of every pairing, and components only use the names.
+ * Every color in Cubit, named by job. Components only use the names, so a theme can change any
+ * value, and `pnpm test` checks the contrast of every pairing.
+ *
+ * The default look is warm neutrals with near-black actions and no red. A state is told by its
+ * words and a small `status` dot, never by colored text or a colored background. The dots are too
+ * light to stand alone, so always put words next to one.
  */
 export const colors = {
   /** Page background. */
-  page: { light: "#ffffff", dark: "#15171c" },
+  page: { light: "#ffffff", dark: "#0c0a09" },
   /** Cards, fields, dialogs and menus. */
-  surface: { light: "#ffffff", dark: "#1e2128" },
+  surface: { light: "#ffffff", dark: "#1d1816" },
   /** Hovered rows, menu items and quiet buttons. */
-  "surface.hover": { light: "#e6e8ec", dark: "#2c313b" },
-  /** Recessed areas behind surfaces. */
-  "surface.sunken": { light: "#f1f2f4", dark: "#0e1014" },
+  "surface.hover": { light: "#e7e5e4", dark: "#2b2522" },
+  /** Large rounded panels that cards sit on. */
+  "surface.sunken": { light: "#f3f1f1", dark: "#1c1917" },
   /** Main text. */
-  text: { light: "#15171c", dark: "#f2f3f5" },
-  /** Secondary text. */
-  "text.muted": { light: "#535966", dark: "#aeb4c0" },
+  text: { light: "#0c0a09", dark: "#fbfaf9" },
+  /** Secondary text and small print. */
+  "text.muted": { light: "#6b5f58", dark: "#d8d2d0" },
   /** Dividers and card edges, decoration only. */
-  border: { light: "#d9dce2", dark: "#363b46" },
+  border: { light: "#473c391f", dark: "#ffffff1f" },
   /** Edges of fields, checkboxes and switches. */
-  "border.control": { light: "#727988", dark: "#858d9d" },
+  "border.control": { light: "#7d726c", dark: "#8f857f" },
   /** Focus ring, the same on every component. */
-  focus: { light: "#15171c", dark: "#ffffff" },
+  focus: { light: "#0c0a09", dark: "#fbfaf9" },
   /** Main button and selected controls. */
-  accent: { light: "#2443c4", dark: "#a5b6ff" },
+  accent: { light: "#0c0a09", dark: "#fbfaf9" },
   /** Hovered main button. */
-  "accent.hover": { light: "#1b34a0", dark: "#c3ceff" },
-  /** Info messages and selected items. */
-  "accent.subtle": { light: "#e6eafb", dark: "#262f5c" },
-  /** Links and accent-colored text. */
-  "accent.text": { light: "#2443c4", dark: "#a5b6ff" },
+  "accent.hover": { light: "#292726", dark: "#dedcdb" },
+  /** Selected items. */
+  "accent.subtle": { light: "#e7e5e4", dark: "#2b2522" },
+  /** Links, which are also underlined. */
+  "accent.text": { light: "#0c0a09", dark: "#fbfaf9" },
   /** Text and icons on accent. */
-  onAccent: { light: "#ffffff", dark: "#10163a" },
-  /** Destructive buttons and invalid fields. */
-  danger: { light: "#b3261e", dark: "#ffa59d" },
+  onAccent: { light: "#fbfaf9", dark: "#0c0a09" },
+  /** Destructive buttons and the edges of invalid fields. */
+  danger: { light: "#0c0a09", dark: "#fbfaf9" },
   /** Hovered destructive button. */
-  "danger.hover": { light: "#8f1c16", dark: "#ffc4be" },
+  "danger.hover": { light: "#292726", dark: "#dedcdb" },
   /** Error message background. */
-  "danger.subtle": { light: "#fdeae8", dark: "#4f201c" },
+  "danger.subtle": { light: "#e7e5e4", dark: "#2b2522" },
   /** Error text. */
-  "danger.text": { light: "#b3261e", dark: "#ffa59d" },
+  "danger.text": { light: "#0c0a09", dark: "#fbfaf9" },
   /** Text and icons on danger. */
-  onDanger: { light: "#ffffff", dark: "#3b0905" },
+  onDanger: { light: "#fbfaf9", dark: "#0c0a09" },
   /** Success background. */
-  "success.subtle": { light: "#e0f3e7", dark: "#1a3d28" },
-  /** Success text and icons. */
-  "success.text": { light: "#17653a", dark: "#86d9a5" },
+  "success.subtle": { light: "#e7e5e4", dark: "#2b2522" },
+  /** Success text. */
+  "success.text": { light: "#0c0a09", dark: "#fbfaf9" },
   /** Warning background. */
-  "warning.subtle": { light: "#fdf0cf", dark: "#45340f" },
-  /** Warning text and icons. */
-  "warning.text": { light: "#7a4b00", dark: "#f3c768" },
+  "warning.subtle": { light: "#e7e5e4", dark: "#2b2522" },
+  /** Warning text. */
+  "warning.text": { light: "#0c0a09", dark: "#fbfaf9" },
+  /** Dot beside words about something finished. */
+  "status.done": { light: "#059669", dark: "#059669" },
+  /** Dot beside words about something wrong, such as an error. */
+  "status.attention": { light: "#f59e0b", dark: "#f59e0b" },
+  /** Dot beside words about something still waiting. */
+  "status.pending": { light: "#ffb800", dark: "#ffb800" },
+  /** Dot beside any other status. */
+  "status.info": { light: "#0069a8", dark: "#0069a8" },
   /** Dims the page behind a dialog. */
-  backdrop: { light: "#0b0d1299", dark: "#0b0d1299" },
+  backdrop: { light: "#0c0a0999", dark: "#0c0a0999" },
 } as const satisfies Record<string, ThemeColor>;
 
 export type ColorName = keyof typeof colors;
 export type Colors = Record<ColorName, ThemeColor>;
 
+/**
+ * Sets a value again wherever `data-theme` is, so a dark panel can sit in a light page and the
+ * other way around.
+ */
+export function perTheme(light: string, dark: string) {
+  return { value: { base: light, _dark: dark, _light: light } };
+}
+
 /** `"surface.hover"` becomes the nesting Panda expects, with DEFAULT for a name that has children. */
 export function toColorTokens(source: Partial<Colors>) {
-  const result: Record<string, Record<string, { value: { base: string; _dark: string } }>> = {};
+  const result: Record<string, Record<string, ReturnType<typeof perTheme>>> = {};
   for (const [name, { light, dark }] of Object.entries(source)) {
     const [group = name, shade = "DEFAULT"] = name.split(".");
-    result[group] = { ...result[group], [shade]: { value: { base: light, _dark: dark } } };
+    result[group] = { ...result[group], [shade]: perTheme(light, dark) };
   }
   return result;
 }

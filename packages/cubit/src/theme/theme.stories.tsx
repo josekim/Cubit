@@ -38,6 +38,26 @@ export const Colors = meta.story({
   ),
 });
 
+/** A dark panel in a light page, or a light one in a dark page. */
+export const PartOfAPage = meta.story({
+  render: () => (
+    <styled.div css={{ display: "grid", gap: "4" }}>
+      <styled.section data-theme="dark" css={{ bg: "surface", p: "6", borderRadius: "xl" }}>
+        <styled.p css={{ textStyle: "xl" }}>Always dark.</styled.p>
+        <styled.p css={{ color: "text.muted" }}>With dark muted text</styled.p>
+      </styled.section>
+      <styled.section data-theme="light" css={{ bg: "surface", p: "6", borderRadius: "xl" }}>
+        <styled.p css={{ textStyle: "xl" }}>Always light.</styled.p>
+        <styled.p css={{ color: "text.muted" }}>With light muted text</styled.p>
+      </styled.section>
+    </styled.div>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText("Always dark.")).toHaveStyle({ color: "rgb(251, 250, 249)" });
+    await expect(canvas.getByText("Always light.")).toHaveStyle({ color: "rgb(12, 10, 9)" });
+  },
+});
+
 /** Elements that aren't Cubit components still get a visible focus ring. */
 export const FocusRing = meta.story({
   render: () => (

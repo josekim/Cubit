@@ -11,8 +11,9 @@ export const globalCss = defineGlobalStyles({
     textSizeAdjust: "100%",
   },
   // Native scrollbars, date pickers and checkboxes follow the theme as well.
-  ":root[data-theme=light]": { colorScheme: "light" },
-  ":root[data-theme=dark]": { colorScheme: "dark" },
+  // data-theme also works on part of a page, whose text then has to be set again too.
+  "[data-theme=light]": { colorScheme: "light", color: "text" },
+  "[data-theme=dark]": { colorScheme: "dark", color: "text" },
 
   body: { bg: "page", color: "text", fontFamily: "body", textStyle: "md" },
 

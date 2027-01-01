@@ -26,7 +26,9 @@ test("a theme only changes the colors it names", () => {
   });
   expect(theme.theme.extend.semanticTokens).toEqual({
     colors: {
-      accent: { DEFAULT: { value: { base: accent.light, _dark: accent.dark } } },
+      accent: {
+        DEFAULT: { value: { base: accent.light, _dark: accent.dark, _light: accent.light } },
+      },
     },
   });
 });
@@ -34,9 +36,9 @@ test("a theme only changes the colors it names", () => {
 test("a theme that is hard to read gets a warning, even for only one mode", () => {
   const warn = vi.spyOn(console, "warn").mockReturnValue();
 
-  createTheme({ colors: { "text.muted": { light: "#565e6c", dark: "#565e6c" } } });
+  createTheme({ colors: { "text.muted": { light: "#6b5f58", dark: "#6b5f58" } } });
   expect(warn).toHaveBeenCalledWith(
-    expect.stringMatching(/dark: text\.muted on page is 2\.\d+, needs 4\.5/),
+    expect.stringMatching(/dark: text\.muted on page is 3\.\d+, needs 4\.5/),
   );
   expect(warn).not.toHaveBeenCalledWith(expect.stringContaining("light:"));
 

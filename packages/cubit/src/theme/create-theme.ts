@@ -4,7 +4,7 @@ import { toControlHeights } from "./control-heights.ts";
 
 export type { ColorName, ThemeColor } from "./colors.ts";
 
-type TextSize = "sm" | "md" | "lg" | "xl" | "2xl" | "3xl";
+type TextSize = "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "button";
 
 export interface Theme {
   /** Each color needs a light and a dark value. The ones left out keep Cubit's. */
@@ -16,7 +16,7 @@ export interface Theme {
   /** Heights of the things you press. Compact grows to the default one on a touch screen. */
   controlHeight?: { default: string; compact: string };
   /** Corner sizes, as CSS lengths. */
-  radii?: { sm?: string; md?: string; lg?: string };
+  radii?: Partial<Record<"xs" | "sm" | "md" | "lg" | "xl" | "2xl", string>>;
 }
 
 function toTokens(values: Record<string, string | undefined> = {}) {

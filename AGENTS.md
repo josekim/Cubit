@@ -29,6 +29,17 @@ tokens or a component.
 - Don't import from Next.js.
 - Say in the doc comment when to use the component, and what to use instead when it doesn't fit.
 
+## Look
+
+- The look is flat: no shadows, gradients, blurs or pill-shaped buttons. Motion is color and opacity
+  only.
+- There is one filled button style. Other actions are underlined text, with no outlined buttons and
+  no icons inside buttons.
+- There is no red. Show a state with words in the normal text color and a small `status` dot, never
+  with colored text or a colored background.
+- Style with token names only, because apps bring their own themes. `data-theme` also works on part
+  of a page, so never assume the whole page is light or dark.
+
 ## Accessibility
 
 - Start from the right HTML element. Write ARIA roles by hand only when there is none.

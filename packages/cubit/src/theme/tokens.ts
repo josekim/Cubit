@@ -1,9 +1,8 @@
 import { defineSemanticTokens, defineTextStyles, defineTokens } from "@pandacss/dev";
-import { colors, toColorTokens } from "./colors.ts";
+import { colors, perTheme, toColorTokens } from "./colors.ts";
 import { toControlHeights } from "./control-heights.ts";
 
 // Panda only checks a property once it has tokens, so every kind of value needs at least one.
-// Like the colors, these values are the prototype's proposal and easy to replace.
 // Lengths are in rem, so they follow the reader's text size.
 export const tokens = defineTokens({
   // Each step is 4px, with half steps for tight spots: 0.5 is 2px and 1.5 is 6px.
@@ -29,34 +28,53 @@ export const tokens = defineTokens({
     container: { sm: { value: "24rem" }, md: { value: "40rem" }, lg: { value: "64rem" } },
   },
   fonts: {
-    // The app loads the font. Until it does, this falls back to the device's own.
-    body: { value: '"Atkinson Hyperlegible Next", system-ui, sans-serif' },
-    mono: { value: '"Atkinson Hyperlegible Mono", ui-monospace, monospace' },
+    // The app loads Archivo. Until it does, this falls back to the device's own font.
+    body: { value: 'Archivo, "Helvetica Neue", Arial, sans-serif' },
+    mono: { value: "ui-monospace, monospace" },
   },
   fontSizes: {
-    sm: { value: "0.875rem" },
+    xs: { value: "0.6875rem" },
+    sm: { value: "0.8125rem" },
     md: { value: "1rem" },
-    lg: { value: "1.25rem" },
+    lg: { value: "1.375rem" },
     xl: { value: "1.5rem" },
-    "2xl": { value: "2rem" },
-    "3xl": { value: "2.75rem" },
+    "2xl": { value: "2.25rem" },
+    "3xl": { value: "3rem" },
+    button: { value: "0.8125rem" },
   },
   // No unit, so they grow with the text.
   lineHeights: {
-    sm: { value: "1.43" },
-    md: { value: "1.5" },
-    lg: { value: "1.4" },
-    xl: { value: "1.33" },
-    "2xl": { value: "1.25" },
-    "3xl": { value: "1.1" },
+    xs: { value: "1.5" },
+    sm: { value: "1.5" },
+    md: { value: "1.4" },
+    lg: { value: "1.1" },
+    xl: { value: "1.25" },
+    "2xl": { value: "1" },
+    "3xl": { value: "1" },
+    button: { value: "1.5" },
   },
-  fontWeights: { regular: { value: "400" }, strong: { value: "650" } },
-  letterSpacings: { normal: { value: "0em" } },
+  fontWeights: {
+    regular: { value: "400" },
+    medium: { value: "500" },
+    strong: { value: "600" },
+    heavy: { value: "650" },
+  },
+  // Small text is spaced out and large text is pulled in.
+  letterSpacings: {
+    tight: { value: "-0.001em" },
+    body: { value: "0.009em" },
+    wide: { value: "0.046em" },
+  },
+  // Checkboxes are xs, buttons and fields md, cards lg, panels and dialogs xl, and photos 2xl.
   radii: {
     none: { value: "0" },
-    sm: { value: "4px" },
-    md: { value: "8px" },
-    lg: { value: "12px" },
+    xs: { value: "6px" },
+    sm: { value: "10px" },
+    md: { value: "12px" },
+    lg: { value: "16px" },
+    xl: { value: "24px" },
+    "2xl": { value: "28px" },
+    // For dots and switches. Buttons are never pills.
     full: { value: "999px" },
   },
   borderWidths: { none: { value: "0" }, thin: { value: "1px" }, thick: { value: "2px" } },
@@ -68,36 +86,54 @@ export const tokens = defineTokens({
     toast: { value: "300" },
     skipLink: { value: "400" },
   },
-  durations: { fast: { value: "120ms" }, base: { value: "200ms" } },
+  durations: { fast: { value: "150ms" }, base: { value: "200ms" } },
   easings: { standard: { value: "cubic-bezier(0.2, 0, 0, 1)" } },
-  blurs: { sm: { value: "4px" } },
+  blurs: { none: { value: "0" } },
 });
 
 export const semanticTokens = defineSemanticTokens({
   colors: toColorTokens(colors),
   sizes: { control: toControlHeights({ default: "2.75rem", compact: "2.25rem" }) },
+  // These use a color, so they're set per theme as well.
   borders: {
     none: { value: "none" },
-    subtle: { value: "1px solid {colors.border}" },
-    control: { value: "1px solid {colors.border.control}" },
+    subtle: perTheme("1px solid {colors.border}", "1px solid {colors.border}"),
+    control: perTheme("1px solid {colors.border.control}", "1px solid {colors.border.control}"),
   },
-  shadows: {
-    none: { value: "none" },
-    overlay: {
-      value: {
-        base: "0 4px 12px #15171c24, 0 16px 40px #15171c2e",
-        _dark: "0 4px 12px #00000080, 0 16px 40px #000000b3",
-      },
-    },
-  },
+  // The look is flat. What floats is set apart by the backdrop or a border instead.
+  shadows: { none: { value: "none" }, overlay: { value: "none" } },
 });
 
-/** Each text size with the line height that suits it: `textStyle: "lg"`. */
+/** Each text size with the line height, weight and spacing that suit it: `textStyle: "lg"`. */
 export const textStyles = defineTextStyles({
-  sm: { value: { fontSize: "sm", lineHeight: "sm" } },
-  md: { value: { fontSize: "md", lineHeight: "md" } },
-  lg: { value: { fontSize: "lg", lineHeight: "lg" } },
-  xl: { value: { fontSize: "xl", lineHeight: "xl" } },
-  "2xl": { value: { fontSize: "2xl", lineHeight: "2xl" } },
-  "3xl": { value: { fontSize: "3xl", lineHeight: "3xl" } },
+  xs: {
+    value: { fontSize: "xs", lineHeight: "xs", fontWeight: "strong", letterSpacing: "wide" },
+  },
+  sm: {
+    value: { fontSize: "sm", lineHeight: "sm", fontWeight: "medium", letterSpacing: "wide" },
+  },
+  md: {
+    value: { fontSize: "md", lineHeight: "md", fontWeight: "regular", letterSpacing: "body" },
+  },
+  lg: {
+    value: { fontSize: "lg", lineHeight: "lg", fontWeight: "strong", letterSpacing: "tight" },
+  },
+  xl: {
+    value: { fontSize: "xl", lineHeight: "xl", fontWeight: "strong", letterSpacing: "tight" },
+  },
+  "2xl": {
+    value: { fontSize: "2xl", lineHeight: "2xl", fontWeight: "strong", letterSpacing: "tight" },
+  },
+  "3xl": {
+    value: { fontSize: "3xl", lineHeight: "3xl", fontWeight: "heavy", letterSpacing: "tight" },
+  },
+  // Separate from sm, so a theme can have bigger buttons without bigger small print.
+  button: {
+    value: {
+      fontSize: "button",
+      lineHeight: "button",
+      fontWeight: "medium",
+      letterSpacing: "wide",
+    },
+  },
 });
