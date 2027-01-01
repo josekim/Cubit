@@ -1,5 +1,7 @@
-import { SkipLink } from "cubit";
+import { Badge, ButtonLink, Card, Progress, SkipLink } from "cubit";
 import { Stack, styled } from "cubit/jsx";
+import Link from "next/link";
+import { GoalDialog } from "./goal-dialog";
 
 export default function Page() {
   return (
@@ -8,12 +10,21 @@ export default function Page() {
       <styled.main id="main" css={{ p: "4" }}>
         <Stack gap="4">
           <styled.h1 css={{ textStyle: "xl", fontWeight: "strong" }}>Cubit in Next.js</styled.h1>
-          <styled.a
-            href="#main"
-            css={{ bg: "accent", color: "onAccent", p: "3", minH: "control", borderRadius: "md" }}
-          >
-            A link in the accent color
-          </styled.a>
+          <Card tone="dark">
+            <styled.h2 css={{ textStyle: "lg" }}>12 books read.</styled.h2>
+            <Progress
+              label="Books read this year"
+              value={12}
+              max={40}
+              valueText="12 of 40 books"
+              marker={{ value: 18, label: "Steady pace: 18 books" }}
+            />
+            <Badge tone="attention">Behind</Badge>
+            <ButtonLink as={Link} href="/#main">
+              Log a Book
+            </ButtonLink>
+            <GoalDialog />
+          </Card>
         </Stack>
       </styled.main>
     </>

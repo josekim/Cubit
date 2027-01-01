@@ -7,10 +7,9 @@ import { build } from "vite";
 
 /**
  * Measures the JavaScript each Cubit component adds to an app, and fails if one is over budget.
- * It counts gzipped bytes after minifying, without React, which the app already has. Most of a
- * component's first kilobyte is shared with the next one. Run `pnpm build` first.
+ * It counts gzipped bytes after minifying, without React, which the app already has. Run `pnpm build` first.
  */
-const DEFAULT_BUDGET = 3000;
+const DEFAULT_BUDGET = 1500;
 
 /** For components that need more, such as a dialog, which brings its focus handling along. */
 const budgets: Record<string, number> = {};

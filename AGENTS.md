@@ -15,9 +15,10 @@ tokens or a component.
 
 `src/skip-link.tsx` is a small one to copy.
 
-- Style with `css()` or `cva()` on a plain element. Don't use `styled()` or JSX patterns inside
-  Cubit: the build turns `css()` into plain class names, but `styled()` adds about 8 kB of JavaScript
-  to an app.
+- Style with `css()` on a plain element, with one `css()` call for each variant, as in `src/card.tsx`.
+  Don't use `styled()`, `cva()` or JSX patterns inside Cubit: the build turns `css()` into plain class
+  names, but `styled()` adds about 8 kB of JavaScript to an app, and `cva()` about 2 kB. A variant
+  can't change a property that the base already sets.
 - Take props from `RootProps<"button">`, and put `className` after `{...props}`. Apps can't restyle
   a component, so its contrast and focus ring stay intact.
 - For a dialog, menu or anything else with hard keyboard behavior, use `@base-ui/react` and style its
@@ -27,6 +28,7 @@ tokens or a component.
 - Add `"use client"` only to a file that needs state, effects or event handlers of its own.
 - Use named exports such as `MenuItem`, not `Menu.Item`, which breaks in server components.
 - Don't import from Next.js.
+- Add the component to the table in `README.md`.
 - Say in the doc comment when to use the component, and what to use instead when it doesn't fit.
 
 ## Look
@@ -48,7 +50,7 @@ tokens or a component.
 - If it renders a native control, add it to the jsx-a11y `components` in `lint/index.js`, such as
   `Button: "button"`, so apps are told about a missing label.
 - Once a component replaces an HTML element, have `cubit/lint` reject that element and name the
-  component to use instead.
+  component to use instead, in `REPLACEMENTS` in `lint/plugin.js`.
 - Set the height of anything you press with `control` or `control.compact`.
 - Never rely on color alone. Add text or an icon.
 - Write a story for each state, with a `play` function that uses it by keyboard. Every story also

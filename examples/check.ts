@@ -57,7 +57,8 @@ async function checkApp({ name, port, text, page: [light, dark] }: (typeof apps)
       await route.fulfill({ response, headers });
     });
     await page.goto(url);
-    await page.getByRole("heading").waitFor();
+    await page.getByRole("heading", { level: 1 }).waitFor();
+    const focusedText = () => page.evaluate(() => document.activeElement?.textContent);
     const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
 
     assert.equal(await background(), light, `${name}: light page color`);
@@ -91,6 +92,18 @@ async function checkApp({ name, port, text, page: [light, dark] }: (typeof apps)
       },
       `${name}: the skip link shows, with a focus ring and reduced motion`,
     );
+
+    // Real key presses, because only those close a dialog with Escape.
+    const opener = page.getByRole("button", { name: "Clear Books" });
+    await opener.focus();
+    await page.keyboard.press("Enter");
+    const dialog = page.getByRole("dialog", { name: "Clear all 12 books?" });
+    await dialog.waitFor();
+    assert.equal(await focusedText(), "Cancel", `${name}: a dialog starts on the safe choice`);
+    await page.keyboard.press("Escape");
+    await dialog.waitFor({ state: "detached" });
+    assert.equal(await focusedText(), "Clear Books", `${name}: closing a dialog returns focus`);
+
     assert.deepEqual(violations, [], `${name}: works with a strict content security policy`);
     process.stdout.write(`✓ ${name}\n`);
   } finally {

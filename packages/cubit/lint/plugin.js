@@ -20,6 +20,13 @@ const OUTLINE_KEYS = new Set([
 const NO_OUTLINE =
   /^\[?(?:none|hidden|0(?:px|rem|em)?|transparent)\]?!?(?:\s+none)?(?:\s*!important)?$/;
 
+// `styled.button` is left alone, for the one-off that no component fits.
+const REPLACEMENTS = new Map([
+  ["button", "Button"],
+  ["dialog", "Dialog"],
+  ["progress", "Progress"],
+]);
+
 /** @param {any} node */
 function keyName(node) {
   if (node.computed) {
@@ -59,6 +66,32 @@ function valuesIn(node) {
 export default {
   meta: { name: "cubit" },
   rules: {
+    "prefer-component": {
+      meta: {
+        type: "suggestion",
+        messages: {
+          replace:
+            "Use `{{component}}` from Cubit, which handles accessibility and the theme. If it really doesn't fit, write a one-off with `styled.{{element}}`.",
+        },
+      },
+      /** @param {any} context */
+      create(context) {
+        return {
+          /** @param {any} node */
+          JSXOpeningElement(node) {
+            const element = node.name.type === "JSXIdentifier" ? node.name.name : "";
+            const component = REPLACEMENTS.get(element);
+            if (component) {
+              context.report({
+                node: node.name,
+                messageId: "replace",
+                data: { component, element },
+              });
+            }
+          },
+        };
+      },
+    },
     "no-raw-color": {
       meta: {
         type: "problem",

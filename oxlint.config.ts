@@ -72,6 +72,11 @@ export default defineConfig({
   },
   overrides: [
     {
+      // The components that the rule points to.
+      files: ["packages/cubit/src/{button,dialog,progress}.tsx"],
+      rules: { "cubit/prefer-component": "off" },
+    },
+    {
       files: ["packages/cubit/src/theme/**", "packages/cubit/lint/**"],
       rules: { "cubit/no-raw-color": "off" },
     },
