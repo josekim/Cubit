@@ -45,5 +45,5 @@ export const buttons = css({
   alignItems: "center",
   justifyContent: "flex-end",
   gap: "6",
-  mt: "4",
+  marginBlockStart: "4",
 });

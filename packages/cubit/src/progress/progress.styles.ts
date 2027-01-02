@@ -1,10 +1,18 @@
 import { css } from "../../styled-system/css/index.js";
 
 export const root = css({ display: "flex", flexDirection: "column", gap: "2", color: "text" });
-export const row = css({ display: "flex", justifyContent: "space-between", gap: "4" });
+export const row = css({
+  display: "flex",
+  // A long amount goes below the label instead of off the screen.
+  flexWrap: "wrap",
+  justifyContent: "space-between",
+  columnGap: "4",
+  // Lets a long word break even where the layout would rather grow.
+  overflowWrap: "anywhere",
+});
 export const hidden = css({ srOnly: true });
 export const name = css({ fontWeight: "strong" });
-export const amount = css({ flexShrink: "0", fontVariantNumeric: "tabular-nums" });
+export const amount = css({ fontVariantNumeric: "tabular-nums" });
 
 export const track = css({ position: "relative", display: "flex" });
 // The browser's own progress element. Its fill needs no inline style, which a strict content
@@ -38,7 +46,7 @@ export const bar = css({
 export const overlay = css({
   position: "absolute",
   insetInline: "0",
-  top: "-1",
+  insetBlockStart: "-1",
   w: "full",
   h: "marker",
   overflow: "visible",

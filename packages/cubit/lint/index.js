@@ -89,6 +89,8 @@ const config = {
     "@pandacss/no-dynamic-styling": "error",
     "@pandacss/no-invalid-nesting": "error",
     "@pandacss/no-invalid-token-paths": "error",
+    // Only a warning, so an upgrade doesn't break an app before it had time to change.
+    "@pandacss/no-deprecated": "warn",
     // Ways around the tokens that the type check allows.
     "@pandacss/no-important": "error",
     "@pandacss/no-primitive-token": ["error", { categories: ["colors"] }],

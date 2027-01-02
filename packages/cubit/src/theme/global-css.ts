@@ -15,7 +15,14 @@ export const globalCss = defineGlobalStyles({
   "[data-theme=light]": { colorScheme: "light", color: "text" },
   "[data-theme=dark]": { colorScheme: "dark", color: "text" },
 
-  body: { bg: "page", color: "text", fontFamily: "body", textStyle: "md" },
+  body: {
+    bg: "page",
+    color: "text",
+    fontFamily: "body",
+    textStyle: "md",
+    // Breaks a word that is wider than its line, such as a long name or email address.
+    overflowWrap: "break-word",
+  },
 
   // One focus ring for everything. An outline also shows up in Windows high contrast mode,
   // where a box-shadow would disappear.

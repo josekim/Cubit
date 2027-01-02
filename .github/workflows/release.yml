@@ -24,7 +24,7 @@ jobs:
           persist-credentials: false
           # All of it, to see whether the release is on main.
           fetch-depth: 0
-      - name: Check that the tag is on main and matches the version in package.json
+      - name: Check that the tag is on main, matches package.json and is in the changelog
         run: |
           git merge-base --is-ancestor "$GITHUB_SHA" origin/main || {
             echo "::error::$GITHUB_REF_NAME isn't on main."
@@ -33,6 +33,10 @@ jobs:
           version="v$(jq -r .version packages/cubit/package.json)"
           [ "$GITHUB_REF_NAME" = "$version" ] || {
             echo "::error::The tag is $GITHUB_REF_NAME, but package.json says $version."
+            exit 1
+          }
+          grep -qxF "## ${version#v}" packages/cubit/CHANGELOG.md || {
+            echo "::error::CHANGELOG.md has no \"## ${version#v}\" heading."
             exit 1
           }
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1

@@ -34,6 +34,8 @@ export default defineConfig({
   rules: {
     // Compares paths with the folder oxlint runs in, so it's wrong here. Cubit includes all of src.
     "@pandacss/file-not-included": "off",
+    // `marginInlineStart` instead of `marginLeft`, so that components flip in right-to-left languages.
+    "@pandacss/no-physical-properties": "error",
 
     // A stylesheet or font has nothing to assign.
     "import/no-unassigned-import": ["error", { allow: ["**/*.css", "@fontsource-variable/*"] }],
@@ -73,7 +75,7 @@ export default defineConfig({
   overrides: [
     {
       // These run after every story, so their `afterEach` is where the check is.
-      files: ["packages/cubit/.storybook/{screen-reader,screenshots}.ts"],
+      files: ["packages/cubit/.storybook/{phone,screen-reader,screenshots}.ts"],
       rules: {
         "vitest/no-standalone-expect": ["error", { additionalTestBlockFunctions: ["afterEach"] }],
       },

@@ -126,7 +126,12 @@ const layer = css({
   border: "control",
   borderRadius: "md",
 });
-const toastLayer = css({ position: "fixed", bottom: "4", insetInlineEnd: "4", zIndex: "toast" });
+const toastLayer = css({
+  position: "fixed",
+  insetBlockEnd: "4",
+  insetInlineEnd: "4",
+  zIndex: "toast",
+});
 
 function ToastList() {
   const { toasts } = Toast.useToastManager();

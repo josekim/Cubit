@@ -11,6 +11,7 @@
     "directory": "packages/cubit"
   },
   "files": [
+    "CHANGELOG.md",
     "dist",
     "lint",
     "!lint/*.test.ts",

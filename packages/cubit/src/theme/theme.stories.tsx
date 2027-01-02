@@ -41,7 +41,7 @@ export const Colors = meta.story({
 /** A dark panel in a light page, or a light one in a dark page. */
 export const PartOfAPage = meta.story({
   render: () => (
-    <styled.div css={{ display: "grid", gap: "4" }}>
+    <styled.div css={{ display: "flex", flexDirection: "column", gap: "4" }}>
       <styled.section data-theme="dark" css={{ bg: "surface", p: "6", borderRadius: "xl" }}>
         <styled.p css={{ textStyle: "xl" }}>Always dark.</styled.p>
         <styled.p css={{ color: "text.muted" }}>With dark muted text</styled.p>
