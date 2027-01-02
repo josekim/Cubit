@@ -1,0 +1,9 @@
+- paragraph: text on page
+- paragraph: text.muted on surface
+- paragraph: text.muted on surface.sunken
+- paragraph: onAccent on accent
+- paragraph: accent.text on accent.subtle
+- paragraph: onDanger on danger
+- paragraph: danger.text on danger.subtle
+- paragraph: success.text on success.subtle
+- paragraph: warning.text on warning.subtle

@@ -34,9 +34,13 @@ jobs:
           # To fix a failure, run pnpm format.
           - name: format
             run: pnpm format:check
+          # Every story in Chromium, Firefox and WebKit, compared with its saved screenshots and
+          # screen reader text. Text looks slightly different on each system, so this runs in the
+          # container that made them. Keep its version the same as playwright in package.json, and update the screenshots along with it.
           - name: tests
-            run: pnpm test
-            browser: true
+            # Firefox only starts when the home folder belongs to the user running it.
+            run: HOME=/root VISUAL=true pnpm test
+            container: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
           - name: storybook
             run: pnpm build-storybook
           # Builds the package, checks its size, and opens it in real Next.js and Vite apps.
@@ -47,6 +51,8 @@ jobs:
           - name: audit
             run: pnpm audit --audit-level high
     runs-on: ubuntu-latest
+    # Empty for most, which means no container.
+    container: ${{ matrix.container }}
     timeout-minutes: 10
     steps:
       # Actions are pinned to a commit, because a tag can be moved to different code later.
@@ -63,3 +69,11 @@ jobs:
       - if: matrix.browser
         run: pnpm exec playwright install --with-deps --only-shell chromium
       - run: ${{ matrix.run }}
+      # The saved screenshot, the new one, and what changed between them.
+      - if: failure() && matrix.container
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: screenshots
+          path: packages/cubit/.vitest/attachments
+          include-hidden-files: true
+          if-no-files-found: ignore

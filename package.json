@@ -11,6 +11,7 @@
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "test": "pnpm --filter cubit test",
+    "test:visual": "pnpm --filter cubit test:visual",
     "storybook": "pnpm --filter cubit storybook",
     "build-storybook": "pnpm --filter cubit build-storybook",
     "build": "pnpm --filter cubit build",

@@ -73,6 +73,7 @@
     "build": "panda codegen && vite build -c vite.build.config.ts && tsc -p tsconfig.build.json && panda lib --files './**/*.js'",
     "size": "node scripts/check-size.ts",
     "test": "vitest run",
+    "test:visual": "node scripts/test-visual.ts",
     "test:watch": "vitest",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"

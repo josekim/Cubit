@@ -1,0 +1,3 @@
+- text: Books read this year
+- progressbar "Books read this year"
+- paragraph: "Steady pace: 18 books"

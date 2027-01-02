@@ -72,6 +72,13 @@ export default defineConfig({
   },
   overrides: [
     {
+      // These run after every story, so their `afterEach` is where the check is.
+      files: ["packages/cubit/.storybook/{screen-reader,screenshots}.ts"],
+      rules: {
+        "vitest/no-standalone-expect": ["error", { additionalTestBlockFunctions: ["afterEach"] }],
+      },
+    },
+    {
       // A component's styles go in a file of their own. Stories and tests may style what's around it.
       files: ["packages/cubit/src/**/*.tsx"],
       excludeFiles: ["**/*.stories.tsx", "**/*.test.tsx"],
