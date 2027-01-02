@@ -47,6 +47,9 @@ export const tokens = defineTokens({
     "2xl": { value: "2.25rem" },
     "3xl": { value: "3rem" },
     button: { value: "0.8125rem" },
+    // Each kind of button follows the shared size until a theme gives it its own.
+    primaryButton: { value: "{fontSizes.button}" },
+    textButton: { value: "{fontSizes.button}" },
   },
   // No unit, so they grow with the text.
   lineHeights: {
@@ -58,18 +61,24 @@ export const tokens = defineTokens({
     "2xl": { value: "1" },
     "3xl": { value: "1" },
     button: { value: "1.5" },
+    primaryButton: { value: "{lineHeights.button}" },
+    textButton: { value: "{lineHeights.button}" },
   },
   fontWeights: {
     regular: { value: "400" },
     medium: { value: "500" },
     strong: { value: "600" },
     heavy: { value: "650" },
+    primaryButton: { value: "{fontWeights.medium}" },
+    textButton: { value: "{fontWeights.medium}" },
   },
   // Small text is spaced out and large text is pulled in.
   letterSpacings: {
     tight: { value: "-0.001em" },
     body: { value: "0.009em" },
     wide: { value: "0.046em" },
+    primaryButton: { value: "{letterSpacings.wide}" },
+    textButton: { value: "{letterSpacings.wide}" },
   },
   // Checkboxes are xs, buttons and fields md, cards lg, panels and dialogs xl, and photos 2xl.
   radii: {
@@ -109,7 +118,12 @@ export const tokens = defineTokens({
 
 export const semanticTokens = defineSemanticTokens({
   colors: toColorTokens(colors),
-  sizes: { control: toControlHeights({ default: "2.75rem", compact: "2.25rem" }) },
+  sizes: {
+    control: toControlHeights({ default: "2.75rem", compact: "2.25rem" }),
+    // Here and not in `tokens`, because they follow one that is set here.
+    primaryButton: { value: "{sizes.control}" },
+    textButton: { value: "{sizes.control}" },
+  },
   // These use a color, so they're set per theme as well.
   borders: {
     none: { value: "none" },
@@ -151,6 +165,23 @@ export const textStyles = defineTextStyles({
       lineHeight: "button",
       fontWeight: "medium",
       letterSpacing: "wide",
+    },
+  },
+  // What Button and ButtonLink use, so a theme can set each kind apart.
+  primaryButton: {
+    value: {
+      fontSize: "primaryButton",
+      lineHeight: "primaryButton",
+      fontWeight: "primaryButton",
+      letterSpacing: "primaryButton",
+    },
+  },
+  textButton: {
+    value: {
+      fontSize: "textButton",
+      lineHeight: "textButton",
+      fontWeight: "textButton",
+      letterSpacing: "textButton",
     },
   },
 });

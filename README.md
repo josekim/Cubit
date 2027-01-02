@@ -107,7 +107,7 @@ The default look is warm neutrals, near-black buttons and big rounded panels, in
 doesn't ship the font, so load it in the app, for example with `next/font`, and pass it on:
 `createTheme({ fonts: { body: "var(--font-archivo), Arial, sans-serif" } })`.
 
-For its own look, an app passes its colors, fonts, text sizes, control heights and corners to `createTheme`. Anything left out keeps
+For its own look, an app passes its colors, fonts, text sizes, control heights, buttons and corners to `createTheme`. Anything left out keeps
 Cubit's value. See [the Vite example](examples/vite/panda.config.ts).
 
 ```ts
@@ -116,6 +116,18 @@ import { createTheme } from "@cubit-design/react/theme";
 export default defineConfig({
   designSystem: "@cubit-design/react",
   presets: [createTheme({ colors: { focus: { light: "#5f25b0", dark: "#d0b2ff" } } })],
+});
+```
+
+To set the main action apart, `createTheme` takes a height, text size, line height, weight and letter spacing
+for each kind of button. What's left out keeps the size they share, from `text.button` and `controlHeight`:
+
+```ts
+createTheme({
+  button: {
+    primary: { height: "3.5rem", size: "1.0625rem", weight: 700 },
+    text: { size: "0.9375rem" },
+  },
 });
 ```
 

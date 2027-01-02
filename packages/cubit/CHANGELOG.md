@@ -3,13 +3,17 @@
 What changed for apps in each version. Before 1.0, a new middle number, such as 0.2.0, can need changes in
 your app. They're listed under **Breaking**. Anything being removed is under **Deprecated** first.
 
-## Unreleased
+## 0.1.1
 
 ### Added
 
+- `createTheme` takes `button`, with a height, text size, line height, weight and letter spacing for `primary`
+  and for `text` buttons. What's left out follows `text.button` and `controlHeight`, as before. If your app
+  changed the `button` text style in its own Panda config to get this, move those values here, because
+  `Button` and `ButtonLink` no longer read that style.
 - The supported browsers are now fixed: Chrome and Edge 111, Safari 16.4 and Firefox 128, or newer.
 - Lint warns about tokens that will be removed.
-- `createTheme` warns when `controlHeight.default` is under 44px, which is too small to tap.
+- `createTheme` warns when `controlHeight.default` or a button's height is under 44px, which is too small to tap.
 
 ### Fixed
 

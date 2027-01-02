@@ -8,9 +8,7 @@ const base = css({
   // Keeps its own width in a column that stretches its children.
   w: "fit",
   minW: "control",
-  minH: "control",
   borderRadius: "md",
-  textStyle: "button",
   // A link doesn't center its lines by itself, as a button does.
   textAlign: "center",
   // Lets a long word break even where the layout would rather grow.
@@ -26,6 +24,8 @@ const base = css({
 
 const variants = {
   primary: css({
+    minH: "primaryButton",
+    textStyle: "primaryButton",
     px: "6",
     py: "2",
     bg: "accent",
@@ -34,6 +34,8 @@ const variants = {
     "&[aria-disabled=true]": { bg: "surface.hover", color: "text.muted" },
   }),
   text: css({
+    minH: "textButton",
+    textStyle: "textButton",
     // The margin lines the words up with the text around them. The padding keeps it easy to hit.
     px: "2",
     mx: "-2",
