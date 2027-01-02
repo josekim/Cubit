@@ -2,7 +2,7 @@ import { css } from "../../styled-system/css/index.js";
 
 export const root = css({
   position: "fixed",
-  top: "2",
+  insetBlockStart: "2",
   insetInlineStart: "2",
   zIndex: "skipLink",
   p: "3",

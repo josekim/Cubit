@@ -28,6 +28,9 @@ The same checks, plus a Storybook build, run on every pull request.
 
 ## Browsers
 
+Cubit supports Chrome and Edge 111, Safari 16.4 and Firefox 128, and anything newer. Base UI and Panda
+need about the same. Next.js and Vite build an app's own code for browsers about that old by default.
+
 Every story runs in Chromium, Firefox and WebKit, in light and dark, with accessibility checks. Its
 look is compared with the screenshots in `packages/cubit/screenshots`, and the names and roles it gives
 screen readers with the text in `packages/cubit/screen-reader`. Any change to either fails the pull
@@ -43,6 +46,9 @@ system. Plain `pnpm test` skips them.
 WebKit is the engine in Safari, but not Safari itself. Before a release, try these on a Mac and an
 iPhone: moving through links with Tab, which Safari skips by default, where focus goes after closing a
 dialog with the mouse, and VoiceOver.
+
+Every story also runs on a 320px wide touch screen: as it is, with the text twice as big, and with a very
+long name after every text. It fails if anything sticks out sideways or a control is smaller than 44px.
 
 ## Components
 
@@ -137,14 +143,24 @@ its own and import it first. In one file, Next.js moves `app` to the front, wher
 Releases come only from GitHub Actions, never from a laptop, and there is no npm token to leak. Each
 one waits on npm until an owner approves it with two-factor sign-in.
 
-1. Change `version` in `packages/cubit/package.json` in a pull request, and merge it. Before 1.0, raise
-   the middle number when an app has to change something, and the last number otherwise.
+1. In a pull request, change `version` in `packages/cubit/package.json`, and in
+   `packages/cubit/CHANGELOG.md` rename `Unreleased` to the same number. Merge it. Cubit follows
+   [semantic versioning](https://semver.org): before 1.0, raise the middle number when an app has to
+   change something, and the last number otherwise. From 1.0, raise the first number for that, the middle
+   one for additions, and the last one for fixes.
 2. [Create a GitHub release](https://github.com/josekim/Cubit/releases/new) with a new tag such as
    `v0.1.0`, on `main`. It has to match `version`.
 3. When the `Release` workflow is done, open **Staged Packages** in your npm account and approve it.
 
 If the workflow fails, nothing reached npm. Fix it, delete the release and its tag, and create them
 again.
+
+### Removing or renaming something
+
+Apps get at least one release with both the old and the new one. Mark the old one with
+`/** @deprecated Use X instead. */`, which editors cross out, or a token with
+`deprecated: "Use X instead"`, which lint warns about. List it under **Deprecated** in the changelog,
+and remove it in a later release that raises the number for breaking changes.
 
 ### Once, before the first release
 

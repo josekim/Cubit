@@ -46,6 +46,23 @@ pass: a change you can't explain is a bug.
 - Add the component to the table in `README.md`.
 - Say in the doc comment when to use the component, and what to use instead when it doesn't fit.
 
+## Devices
+
+- Start from a phone. Everything fits at 320px wide, and a wider layout is an extra under `sm` or `md`.
+- Never put anything behind hover alone, because a touch screen has none.
+- Leave room for text to grow: use `minH` instead of `h` around text, let rows wrap, and give text in a
+  flex or grid item `overflowWrap: "anywhere"`. The `phone` tests check this with a long name and large text.
+- Use start and end, not left and right: `marginInlineStart`, `insetInlineEnd`, `textAlign: "start"`. Lint
+  checks all but `textAlign`.
+- Use only CSS and browser features that work in Chrome 111, Safari 16.4 and Firefox 128. The build
+  rewrites newer JavaScript syntax, but doesn't add missing features.
+
+## Changing what apps use
+
+- Add a line to `Unreleased` in `packages/cubit/CHANGELOG.md` for anything an app would notice.
+- Don't remove or rename an export, prop, prop value or token outright. Keep the old one for at least one
+  release with `@deprecated` and what to use instead. See "Removing or renaming something" in `README.md`.
+
 ## Look
 
 - The look is flat: no shadows, gradients, blurs or pill-shaped buttons. Motion is color and opacity

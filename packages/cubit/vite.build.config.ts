@@ -7,6 +7,8 @@ export default defineConfig({
   // that works them out. Next.js can't do this itself with Turbopack, so Cubit does it up front.
   plugins: [panda({ transform: true, codegen: false })],
   build: {
+    // The oldest browsers Cubit supports, as listed in README.md. Newer syntax is rewritten for them.
+    target: ["chrome111", "edge111", "firefox128", "safari16.4"],
     // The app minifies.
     minify: false,
     lib: { entry: ["src/index.ts", "src/theme/create-theme.ts"], formats: ["es"] },

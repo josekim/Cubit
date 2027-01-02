@@ -55,6 +55,22 @@ export default defineConfig({
         },
       },
       {
+        // Runs every story on a small touch screen, to see that it fits and is easy to tap.
+        optimizeDeps: { include: baseUi },
+        plugins: [storybookTest({ configDir: new URL(".storybook", import.meta.url).pathname })],
+        test: {
+          name: "phone",
+          setupFiles: [".storybook/phone.ts"],
+          browser: {
+            enabled: true,
+            headless: true,
+            screenshotFailures: false,
+            provider: playwright({ contextOptions: { hasTouch: true, isMobile: true } }),
+            instances: [{ browser: "chromium", name: "chromium (phone)" }],
+          },
+        },
+      },
+      {
         // Runs every story in each browser, once in light and once in dark, with accessibility
         // checks. A color can pass in one and fail in the other.
         optimizeDeps: { include: baseUi },
