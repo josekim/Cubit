@@ -23,6 +23,8 @@ test("a theme only changes the colors it names", () => {
     radii: {},
     fontSizes: {},
     lineHeights: {},
+    fontWeights: {},
+    letterSpacings: {},
   });
   expect(theme.theme.extend.semanticTokens).toEqual({
     colors: {
@@ -30,6 +32,7 @@ test("a theme only changes the colors it names", () => {
         DEFAULT: { value: { base: accent.light, _dark: accent.dark, _light: accent.light } },
       },
     },
+    sizes: {},
   });
 });
 
@@ -59,6 +62,21 @@ test("a progress bar without its outline gets a warning when its colors are too 
   );
 });
 
+test("a theme can change one kind of button and leave the other alone", () => {
+  const { tokens, semanticTokens } = createTheme({
+    text: { button: { size: "1rem", lineHeight: "1.25" } },
+    button: { primary: { height: "3.5rem", size: "1.0625rem", weight: 700 } },
+  }).theme.extend;
+
+  expect(tokens.fontSizes).toEqual({
+    button: { value: "1rem" },
+    primaryButton: { value: "1.0625rem" },
+  });
+  expect(tokens.fontWeights).toEqual({ primaryButton: { value: "700" } });
+  expect(tokens.letterSpacings).toEqual({});
+  expect(semanticTokens.sizes).toEqual({ primaryButton: { value: "3.5rem" } });
+});
+
 test("a theme gets a warning when its controls are too small to tap", () => {
   const warn = vi.spyOn(console, "warn").mockReturnValue();
   warn.mockClear();
@@ -69,4 +87,10 @@ test("a theme gets a warning when its controls are too small to tap", () => {
 
   createTheme({ controlHeight: { default: "2.5rem", compact: "2rem" } });
   expect(warn).toHaveBeenCalledWith(expect.stringContaining("2.5rem is 40px, needs 44px"));
+
+  createTheme({ button: { primary: { height: "3.5rem" }, text: { height: "40px" } } });
+  expect(warn).toHaveBeenCalledTimes(2);
+  expect(warn).toHaveBeenLastCalledWith(
+    expect.stringContaining("button.text.height is too small to tap: 40px is 40px"),
+  );
 });
