@@ -1,6 +1,6 @@
 import { type Colors, colors, perTheme, toColorTokens } from "./colors.ts";
 import { findContrastProblems } from "./contrast.ts";
-import { toControlHeights } from "./control-heights.ts";
+import { findTapProblem, toControlHeights } from "./control-heights.ts";
 
 export type { ColorName, ThemeColor } from "./colors.ts";
 
@@ -57,6 +57,11 @@ export function createTheme(theme: Theme) {
     console.warn(
       `Cubit: this theme has colors that may be hard to read:\n- ${problems.join("\n- ")}`,
     );
+  }
+
+  const tapProblem = theme.controlHeight && findTapProblem(theme.controlHeight.default);
+  if (tapProblem) {
+    console.warn(`Cubit: this theme's controlHeight.default is too small to tap: ${tapProblem}`);
   }
 
   const text = Object.entries(theme.text ?? {});

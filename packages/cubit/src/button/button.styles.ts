@@ -11,6 +11,8 @@ const base = css({
   minH: "control",
   borderRadius: "md",
   textStyle: "button",
+  // A link doesn't center its lines by itself, as a button does.
+  textAlign: "center",
   // Lets a long word break even where the layout would rather grow.
   overflowWrap: "anywhere",
   cursor: "pointer",

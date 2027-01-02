@@ -9,6 +9,8 @@ export const root = css({
   borderRadius: "md",
   bg: "accent",
   color: "onAccent",
+  // Lets a long word break even where the layout would rather grow.
+  overflowWrap: "anywhere",
   // Off screen, not hidden, so the keyboard can still reach it.
   "&:not(:focus)": { transform: "translateY(-200%)" },
 });

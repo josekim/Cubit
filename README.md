@@ -48,7 +48,8 @@ iPhone: moving through links with Tab, which Safari skips by default, where focu
 dialog with the mouse, and VoiceOver.
 
 Every story also runs on a 320px wide touch screen: as it is, with the text twice as big, and with a very
-long name after every text. It fails if anything sticks out sideways or a control is smaller than 44px.
+long name after every text, and each of those from right to left too. It fails if anything sticks out
+sideways or a control is smaller than 44px.
 
 ## Components
 

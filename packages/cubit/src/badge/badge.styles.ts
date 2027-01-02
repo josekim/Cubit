@@ -6,6 +6,8 @@ const base = css({
   gap: "2",
   textStyle: "sm",
   color: "text",
+  // Lets a long word break even where the layout would rather grow.
+  overflowWrap: "anywhere",
   _before: {
     content: '""',
     flexShrink: "0",
@@ -41,6 +43,7 @@ const pill = css({
   textStyle: "sm",
   fontWeight: "strong",
   letterSpacing: "body",
+  overflowWrap: "anywhere",
   // High contrast mode drops the background, so the edge has to show.
   _highContrast: { border: "control" },
 });

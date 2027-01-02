@@ -83,7 +83,7 @@ export const Disabled = meta.story({
       <Button {...args} disabled aria-describedby="why">
         Publish Event
       </Button>
-      <styled.p id="why" css={{ color: "text.muted" }}>
+      <styled.p id="why" css={{ color: "text.muted", overflowWrap: "anywhere" }}>
         Add a title before you publish.
       </styled.p>
     </Row>

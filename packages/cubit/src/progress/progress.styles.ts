@@ -61,5 +61,11 @@ export const line = css({
   strokeWidth: "marker",
   paintOrder: "stroke",
 });
-export const key = css({ display: "flex", alignItems: "center", gap: "2", textStyle: "sm" });
+export const key = css({
+  display: "flex",
+  alignItems: "center",
+  gap: "2",
+  textStyle: "sm",
+  overflowWrap: "anywhere",
+});
 export const keyLine = css({ h: "icon.sm", flexShrink: "0" });

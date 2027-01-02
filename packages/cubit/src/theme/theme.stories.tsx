@@ -24,7 +24,7 @@ const Sample = styled("p", {
 /** Every background with a text color meant for it. */
 export const Colors = meta.story({
   render: () => (
-    <styled.div css={{ display: "grid", gap: "2" }}>
+    <styled.div css={{ display: "flex", flexDirection: "column", gap: "2" }}>
       <Sample color="page">text on page</Sample>
       <Sample color="surface">text.muted on surface</Sample>
       <Sample color="sunken">text.muted on surface.sunken</Sample>
@@ -61,7 +61,7 @@ export const PartOfAPage = meta.story({
 /** Elements that aren't Cubit components still get a visible focus ring. */
 export const FocusRing = meta.story({
   render: () => (
-    <styled.button type="button" css={{ h: "control", px: "4" }}>
+    <styled.button type="button" css={{ minH: "control", px: "4", overflowWrap: "anywhere" }}>
       A plain button
     </styled.button>
   ),
