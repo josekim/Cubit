@@ -1,0 +1,8 @@
+- text: Book
+- paragraph: Only the ones on your shelf.
+- combobox "Book":
+  - group:
+    - option "The Hobbit"
+    - option "Emma"
+  - group:
+    - option "The Odyssey" [selected]
