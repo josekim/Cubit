@@ -28,6 +28,8 @@ export const tokens = defineTokens({
     fit: { value: "fit-content" },
     dot: { value: "0.5rem" },
     bar: { value: "0.75rem" },
+    /** Sticks out above and below the bar. */
+    marker: { value: "calc({sizes.bar} + 0.5rem)" },
     icon: { sm: { value: "1rem" }, md: { value: "1.25rem" }, lg: { value: "1.5rem" } },
     container: { sm: { value: "24rem" }, md: { value: "40rem" }, lg: { value: "64rem" } },
   },
@@ -78,10 +80,16 @@ export const tokens = defineTokens({
     lg: { value: "16px" },
     xl: { value: "24px" },
     "2xl": { value: "28px" },
-    // For dots and switches. Buttons are never pills.
+    bar: { fill: { value: "0" }, marker: { value: "0" } },
+    // For dots, switches and a category's pill. Buttons are never pills.
     full: { value: "999px" },
   },
-  borderWidths: { none: { value: "0" }, thin: { value: "1px" }, thick: { value: "2px" } },
+  borderWidths: {
+    none: { value: "0" },
+    thin: { value: "1px" },
+    thick: { value: "2px" },
+    marker: { value: "2px" },
+  },
   opacity: { 0: { value: "0" }, 1: { value: "1" }, disabled: { value: "0.5" } },
   zIndex: {
     base: { value: "0" },
@@ -90,8 +98,12 @@ export const tokens = defineTokens({
     toast: { value: "300" },
     skipLink: { value: "400" },
   },
-  durations: { fast: { value: "150ms" }, base: { value: "200ms" } },
-  easings: { standard: { value: "cubic-bezier(0.2, 0, 0, 1)" } },
+  // A progress bar fills at once, unless a theme makes it slide.
+  durations: { fast: { value: "150ms" }, base: { value: "200ms" }, bar: { value: "0ms" } },
+  easings: {
+    standard: { value: "cubic-bezier(0.2, 0, 0, 1)" },
+    bar: { value: "cubic-bezier(0.2, 0, 0, 1)" },
+  },
   blurs: { none: { value: "0" } },
 });
 
@@ -103,6 +115,7 @@ export const semanticTokens = defineSemanticTokens({
     none: { value: "none" },
     subtle: perTheme("1px solid {colors.border}", "1px solid {colors.border}"),
     control: perTheme("1px solid {colors.border.control}", "1px solid {colors.border.control}"),
+    bar: perTheme("1px solid {colors.border.control}", "1px solid {colors.border.control}"),
   },
   // The look is flat. What floats is set apart by the backdrop or a border instead.
   shadows: { none: { value: "none" }, overlay: { value: "none" } },

@@ -46,3 +46,19 @@ export const HiddenLabel = meta.story({
 
 export const Empty = meta.story({ args: { label: "Books read", value: 0, max: 0 } });
 export const Full = meta.story({ args: { label: "Books read", value: 45, max: 40 } });
+
+/** For when text nearby already says how far from the marker it is. */
+export const HiddenMarkerLabel = meta.story({
+  args: {
+    label: "Books read this year",
+    value: 24,
+    max: 40,
+    valueText: "24 of 40 books",
+    marker: { value: 18, label: "Steady pace: 18 books", hideLabel: true },
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("progressbar")).toHaveAccessibleDescription(
+      "Steady pace: 18 books",
+    );
+  },
+});

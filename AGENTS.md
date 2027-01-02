@@ -53,9 +53,20 @@ pass: a change you can't explain is a bug.
 - There is one filled button style. Other actions are underlined text, with no outlined buttons and
   no icons inside buttons.
 - There is no red. Show a state with words in the normal text color and a small `status` dot, never
-  with colored text or a colored background.
+  with colored text or a colored background. Only a `Badge` pill has those, and it names a kind of
+  thing, not a state.
 - Style with token names only, because apps bring their own themes. `data-theme` also works on part
   of a page, so never assume the whole page is light or dark.
+
+### Spacing
+
+Spacing tokens are plain names with no prefix, each worth this many pixels at the usual text size. Use the
+nearest one. Missing steps such as `5` are left out on purpose, so don't add them. They come from
+`src/theme/tokens.ts`; keep this table and the one in `README.md` the same as it.
+
+| Token  | `0` | `0.5` | `1` | `1.5` | `2` | `2.5` | `3` | `3.5` | `4` | `6` | `8` | `12` | `16` |
+| ------ | --- | ----- | --- | ----- | --- | ----- | --- | ----- | --- | --- | --- | ---- | ---- |
+| Pixels | 0   | 2     | 4   | 6     | 8   | 10    | 12  | 14    | 16  | 24  | 32  | 48   | 64   |
 
 ## Accessibility
 

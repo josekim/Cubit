@@ -13,13 +13,24 @@ export const bar = css({
   appearance: "none",
   w: "full",
   h: "bar",
-  border: "control",
+  border: "bar",
   borderRadius: "full",
   overflow: "hidden",
   bg: "surface.hover",
   "&::-webkit-progress-bar": { bg: "surface.hover" },
-  "&::-webkit-progress-value": { bg: "accent" },
-  "&::-moz-progress-bar": { bg: "accent" },
+  "&::-webkit-progress-value": {
+    bg: "accent",
+    borderRadius: "bar.fill",
+    transitionProperty: "[width, inline-size]",
+    transitionDuration: "bar",
+    transitionTimingFunction: "bar",
+  },
+  // Cubit's rule against motion for people who ask for less doesn't reach inside the bar.
+  _motionReduce: { "&::-webkit-progress-value": { transitionProperty: "none" } },
+  // Firefox can't animate the width of this.
+  "&::-moz-progress-bar": { bg: "accent", borderRadius: "bar.fill" },
+  // A theme can drop the line, but not for people who ask for more contrast.
+  _highContrast: { border: "control" },
   // High contrast mode would drop the fill. These colors already stand out from each other.
   forcedColorAdjust: "none",
 });
@@ -29,15 +40,17 @@ export const overlay = css({
   insetInline: "0",
   top: "-1",
   w: "full",
-  h: "icon.md",
+  h: "marker",
   overflow: "visible",
   pointerEvents: "none",
   _rtl: { transform: "scaleX(-1)" },
 });
 // The outline keeps the line visible on the filled part too.
 export const line = css({
+  fill: "marker",
+  rx: "[token(radii.bar.marker)]",
   stroke: "surface",
-  strokeWidth: "thick",
+  strokeWidth: "marker",
   paintOrder: "stroke",
 });
 export const key = css({ display: "flex", alignItems: "center", gap: "2", textStyle: "sm" });

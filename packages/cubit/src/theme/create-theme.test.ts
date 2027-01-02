@@ -45,3 +45,16 @@ test("a theme that is hard to read gets a warning, even for only one mode", () =
   createTheme({ colors: { text: { light: "oklch(0.2 0 0)", dark: "#ffffff" } } });
   expect(warn).toHaveBeenLastCalledWith(expect.stringContaining("can't be measured"));
 });
+
+test("a progress bar without its outline gets a warning when its colors are too close", () => {
+  const warn = vi.spyOn(console, "warn").mockReturnValue();
+  warn.mockClear();
+
+  createTheme({ progress: { height: "20px", rounded: true, slide: { duration: "600ms" } } });
+  expect(warn).not.toHaveBeenCalled();
+
+  createTheme({ progress: { outline: false } });
+  expect(warn).toHaveBeenCalledWith(
+    expect.stringMatching(/light: surface\.hover on surface is 1\.\d+, needs 3/),
+  );
+});
