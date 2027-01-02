@@ -23,7 +23,7 @@ function tooWide() {
 }
 
 function tooSmall() {
-  return [...document.querySelectorAll("button, input, select, textarea")]
+  return [...document.querySelectorAll("button, a[href], input, select, textarea")]
     .filter((element) => {
       const { width, height } = element.getBoundingClientRect();
       return width > 1 && (width < 44 || height < 44);
@@ -34,7 +34,8 @@ function tooSmall() {
 // From a real surname, and too long for a line.
 const LONG_NAME = "Wolfeschlegelsteinhausenbergerdorff";
 
-// Checks every story on a small phone: as it is, with the text twice as big, and with long text.
+// Checks every story on a small phone: as it is, with the text twice as big, and with long text. Each
+// is also checked from right to left, as in Arabic.
 afterEach(async () => {
   const { width, height } = { width: window.innerWidth, height: window.innerHeight };
   await page.viewport(320, 640);
@@ -42,11 +43,17 @@ afterEach(async () => {
   document.body.style.padding = "1rem";
   try {
     expect(matchMedia("(pointer: coarse)").matches, "this is a touch screen").toBe(true);
-    expect(tooWide(), "fits in 320px").toEqual([]);
+    const expectToFit = (what: string) => {
+      expect(tooWide(), `${what}, left to right`).toEqual([]);
+      document.documentElement.dir = "rtl";
+      expect(tooWide(), `${what}, right to left`).toEqual([]);
+      document.documentElement.removeAttribute("dir");
+    };
+    expectToFit("fits in 320px");
     expect(tooSmall(), "is at least 44px to tap").toEqual([]);
 
     document.documentElement.style.fontSize = "200%";
-    expect(tooWide(), "fits with the text twice as big").toEqual([]);
+    expectToFit("fits with the text twice as big");
     document.documentElement.style.fontSize = "";
 
     const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, (node) =>
@@ -60,10 +67,13 @@ afterEach(async () => {
         text.nodeValue = `${text.nodeValue} ${LONG_NAME}`;
       }
     }
-    expect(tooWide(), "fits with long text").toEqual([]);
+    expectToFit("fits with long text");
+    document.documentElement.style.fontSize = "200%";
+    expectToFit("fits with long text that is twice as big");
   } finally {
     document.body.style.padding = "";
     document.documentElement.style.fontSize = "";
+    document.documentElement.removeAttribute("dir");
     await page.viewport(width, height);
   }
 });

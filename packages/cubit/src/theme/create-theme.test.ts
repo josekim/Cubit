@@ -58,3 +58,15 @@ test("a progress bar without its outline gets a warning when its colors are too 
     expect.stringMatching(/light: surface\.hover on surface is 1\.\d+, needs 3/),
   );
 });
+
+test("a theme gets a warning when its controls are too small to tap", () => {
+  const warn = vi.spyOn(console, "warn").mockReturnValue();
+  warn.mockClear();
+
+  createTheme({ controlHeight: { default: "2.75rem", compact: "2rem" } });
+  createTheme({ controlHeight: { default: "calc(3rem + 1px)", compact: "2rem" } });
+  expect(warn).not.toHaveBeenCalled();
+
+  createTheme({ controlHeight: { default: "2.5rem", compact: "2rem" } });
+  expect(warn).toHaveBeenCalledWith(expect.stringContaining("2.5rem is 40px, needs 44px"));
+});
