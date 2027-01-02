@@ -1,0 +1,17 @@
+- group "Reading days":
+  - text: Reading days
+  - checkbox "Monday" [invalid]
+  - text: Monday
+  - checkbox "Tuesday" [invalid]
+  - text: Tuesday
+  - checkbox "Wednesday" [invalid]
+  - text: Wednesday
+  - checkbox "Thursday" [invalid]
+  - text: Thursday
+  - checkbox "Friday" [invalid]
+  - text: Friday
+  - checkbox "Saturday" [invalid]
+  - text: Saturday
+  - checkbox "Sunday" [invalid]
+  - text: Sunday
+  - alert: Pick at least one day.

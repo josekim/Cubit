@@ -30,6 +30,11 @@ const config = {
         ...Object.fromEntries(styledElements.map((name) => [`styled.${name}`, name])),
         Button: "button",
         ButtonLink: "a",
+        Checkbox: "input",
+        // Not Select, because the rules miss its label when its options are in groups. Leaving out the
+        // label is a type error anyway.
+        TextArea: "textarea",
+        TextField: "input",
       },
     },
   },

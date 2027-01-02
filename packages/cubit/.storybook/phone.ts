@@ -25,7 +25,11 @@ function tooWide() {
 function tooSmall() {
   return [...document.querySelectorAll("button, a[href], input, select, textarea")]
     .filter((element) => {
-      const { width, height } = element.getBoundingClientRect();
+      // Pressing a checkbox's label presses the box.
+      const target = element.matches("[type=checkbox]")
+        ? (element.closest("label") ?? element)
+        : element;
+      const { width, height } = target.getBoundingClientRect();
       return width > 1 && (width < 44 || height < 44);
     })
     .map((element) => element.outerHTML.slice(0, 200));

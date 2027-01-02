@@ -1,0 +1,17 @@
+- group "Reading days":
+  - text: Reading days
+  - paragraph: Pick as many as you like.
+  - checkbox "Monday" [checked]
+  - text: Monday
+  - checkbox "Tuesday" [checked]
+  - text: Tuesday
+  - checkbox "Wednesday" [checked]
+  - text: Wednesday
+  - checkbox "Thursday"
+  - text: Thursday
+  - checkbox "Friday"
+  - text: Friday
+  - checkbox "Saturday"
+  - text: Saturday
+  - checkbox "Sunday"
+  - text: Sunday

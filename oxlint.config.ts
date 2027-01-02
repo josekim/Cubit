@@ -100,7 +100,9 @@ export default defineConfig({
     },
     {
       // The components that the rule points to.
-      files: ["packages/cubit/src/{button,progress}/{button,progress}.tsx"],
+      files: [
+        "packages/cubit/src/{button,checkbox,progress,select,text-area,text-field}/{button,checkbox,progress,select,text-area,text-field}.tsx",
+      ],
       rules: { "cubit/prefer-component": "off" },
     },
     {

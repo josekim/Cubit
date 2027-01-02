@@ -41,10 +41,24 @@ tester.run("no-focus-removal", plugin.rules["no-focus-removal"], {
 });
 
 tester.run("prefer-component", plugin.rules["prefer-component"], {
-  valid: [`<Button>Save</Button>`, `<styled.button type="button">Save</styled.button>`],
+  valid: [
+    `<Button>Save</Button>`,
+    `<styled.button type="button">Save</styled.button>`,
+    `<input type="hidden" name="id" value="4" />`,
+    `<input type="range" />`,
+    // Could be any type.
+    `<input type={type} />`,
+    `<input type={many ? "checkbox" : "radio"} />`,
+    `<input {...props} />`,
+  ],
   invalid: [
     { code: `<button type="button">Save</button>`, errors: [{ message: /Use `Button`/ }] },
     { code: `<progress value={1} />`, errors: 1 },
     { code: `<dialog open />`, errors: 1 },
+    { code: `<select />`, errors: [{ message: /Use `Select`/ }] },
+    { code: `<textarea />`, errors: [{ message: /Use `TextArea`/ }] },
+    { code: `<input name="title" />`, errors: [{ message: /Use `TextField`/ }] },
+    { code: `<input type="date" />`, errors: [{ message: /Use `TextField`/ }] },
+    { code: `<input type={"checkbox"} />`, errors: [{ message: /Use `Checkbox`/ }] },
   ],
 });

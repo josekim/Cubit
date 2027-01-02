@@ -1,6 +1,7 @@
 import { Badge, ButtonLink, Card, Progress, SkipLink } from "@cubit-design/react";
 import { Stack, styled } from "@cubit-design/react/jsx";
 import Link from "next/link";
+import { AddBook } from "./add-book";
 import { GoalDialog } from "./goal-dialog";
 
 export default function Page() {
@@ -25,6 +26,7 @@ export default function Page() {
             </ButtonLink>
             <GoalDialog />
           </Card>
+          <AddBook />
         </Stack>
       </styled.main>
     </>

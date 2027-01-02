@@ -1,0 +1,6 @@
+- group "Reading days":
+  - text: Reading days
+  - checkbox "Monday"
+  - text: Monday
+  - checkbox "Tuesday" [disabled]
+  - text: Tuesday

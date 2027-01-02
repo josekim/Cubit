@@ -35,6 +35,9 @@ pass: a change you can't explain is a bug.
   can't change a property that the base already sets.
 - Take props from `RootProps<"button">`, and put `className` after `{...props}`. Apps can't restyle
   a component, so its contrast and focus ring stay intact.
+- Build a form field on `src/field`, so that they all take the same `label`, `hint` and `error`, and pass
+  `name`, `value`, `onChange`, `onBlur` and `ref` to the browser's own control. Add it to the three forms in
+  `src/field/forms.browser.test.tsx`.
 - For a dialog, menu or anything else with hard keyboard behavior, use `@base-ui/react` and style its
   parts, as in `src/dialog`. Anything that opens above the page gets `zIndex: "overlay"`,
   and toasts get `"toast"`. What opens later then sits on top. Do hover, layout and simple motion in CSS.
