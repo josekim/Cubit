@@ -1,0 +1,27 @@
+{
+  "name": "example-next",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "panda codegen && next build",
+    "start": "next start",
+    "lint": "oxlint",
+    "typecheck": "next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "cubit": "workspace:*",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@pandacss/dev": "2.8.0",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "oxlint": "^1.100.0",
+    "postcss": "^8.5.35",
+    "typescript": "^7.1.2"
+  }
+}

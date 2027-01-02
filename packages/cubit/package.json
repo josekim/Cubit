@@ -3,14 +3,88 @@
   "version": "0.0.0",
   "private": true,
   "license": "MIT",
+  "files": [
+    "dist",
+    "lint",
+    "styled-system"
+  ],
   "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./theme": {
+      "types": "./dist/theme/create-theme.d.ts",
+      "default": "./dist/theme/create-theme.js"
+    },
+    "./lint": {
+      "types": "./lint/index.d.ts",
+      "default": "./lint/index.js"
+    },
+    "./panda/*": "./dist/panda/*",
+    "./css": {
+      "types": "./styled-system/css/index.d.ts",
+      "default": "./styled-system/css/index.js"
+    },
+    "./css/*": {
+      "types": "./styled-system/css/*.d.ts",
+      "default": "./styled-system/css/*.js"
+    },
+    "./patterns": {
+      "types": "./styled-system/patterns/index.d.ts",
+      "default": "./styled-system/patterns/index.js"
+    },
+    "./patterns/*": {
+      "types": "./styled-system/patterns/*.d.ts",
+      "default": "./styled-system/patterns/*.js"
+    },
+    "./jsx": {
+      "types": "./styled-system/jsx/index.d.ts",
+      "default": "./styled-system/jsx/index.js"
+    },
+    "./jsx/*": {
+      "types": "./styled-system/jsx/*.d.ts",
+      "default": "./styled-system/jsx/*.js"
+    },
+    "./tokens": {
+      "types": "./styled-system/tokens/index.d.ts",
+      "default": "./styled-system/tokens/index.js"
+    },
+    "./helpers": {
+      "types": "./styled-system/helpers.d.ts",
+      "default": "./styled-system/helpers.js"
+    },
+    "./types": {
+      "types": "./styled-system/types/index.d.ts"
+    },
+    "./recipes": {
+      "types": "./styled-system/recipes/index.d.ts",
+      "default": "./styled-system/recipes/index.js"
+    },
+    "./recipes/*": {
+      "types": "./styled-system/recipes/*.d.ts",
+      "default": "./styled-system/recipes/*.js"
+    }
+  },
   "scripts": {
+    "prepare": "panda codegen",
+    "build": "panda codegen && vite build -c vite.build.config.ts && tsc -p tsconfig.build.json && panda lib --files './**/*.js'",
+    "size": "node scripts/check-size.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },
+  "dependencies": {
+    "@pandacss/eslint-plugin": "2.8.0"
+  },
   "devDependencies": {
+    "@fontsource-variable/archivo": "^6.0.1",
+    "@pandacss/dev": "2.8.0",
+    "@pandacss/preset-base": "2.8.0",
+    "@pandacss/vite": "2.8.0",
     "@storybook/addon-a11y": "^11.1.2",
     "@storybook/addon-docs": "^11.1.2",
     "@storybook/addon-vitest": "^11.1.2",
@@ -24,5 +98,15 @@
     "storybook": "^11.1.2",
     "vite": "^8.4.6",
     "vitest": "^5.1.2"
+  },
+  "peerDependencies": {
+    "@pandacss/dev": "^2.8.0",
+    "oxlint": "^1.100.0",
+    "react": ">=19"
+  },
+  "peerDependenciesMeta": {
+    "oxlint": {
+      "optional": true
+    }
   }
 }

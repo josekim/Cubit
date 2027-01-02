@@ -1,6 +1,17 @@
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": [
+import { defineConfig } from "oxlint";
+import cubit from "./packages/cubit/lint/index.js";
+
+// Panda's rules look for a config in the folder oxlint runs in, which here is one level too high.
+process.env.PANDA_CONFIG_PATH ??= new URL(
+  "packages/cubit/panda.config.ts",
+  import.meta.url,
+).pathname;
+
+export default defineConfig({
+  // The accessibility and token rules that apps use as well.
+  extends: [cubit],
+  settings: cubit.settings,
+  plugins: [
     "eslint",
     "typescript",
     "unicorn",
@@ -11,22 +22,27 @@
     "jsx-a11y",
     "vitest",
   ],
-  "options": {
+  options: {
     // Uses TypeScript itself, for the rules that need to know types.
-    "typeAware": true,
+    typeAware: true,
     // Warnings fail too, so they don't pile up.
-    "denyWarnings": true,
-    "reportUnusedDisableDirectives": "error",
+    denyWarnings: true,
+    reportUnusedDisableDirectives: "error",
   },
   // Correctness includes the React Compiler rules.
-  "categories": { "correctness": "error", "suspicious": "error" },
-  "rules": {
+  categories: { correctness: "error", suspicious: "error" },
+  rules: {
+    // Compares paths with the folder oxlint runs in, so it's wrong here. Cubit includes all of src.
+    "@pandacss/file-not-included": "off",
+
+    // A stylesheet or font has nothing to assign.
+    "import/no-unassigned-import": ["error", { allow: ["**/*.css", "@fontsource-variable/*"] }],
     // No one-liners: always use braces.
-    "curly": ["error", "all"],
+    curly: ["error", "all"],
     "no-nested-ternary": "error",
-    "eqeqeq": "error",
+    eqeqeq: "error",
     // Leftover debug logs. Real problems go to console.error or console.warn.
-    "no-console": ["error", { "allow": ["error", "warn"] }],
+    "no-console": ["error", { allow: ["error", "warn"] }],
     // Use async/await with try/catch instead.
     "promise/prefer-await-to-then": "error",
 
@@ -49,19 +65,15 @@
     "react/button-has-type": "error",
     // Index keys mix up state when a list is reordered or filtered.
     "react/no-array-index-key": "error",
-    // Raw HTML can run injected scripts.
-    "react/no-danger": "error",
     // A component defined inside another loses its state on every render.
     "react/no-unstable-nested-components": "error",
-    // A link that opens a new tab shouldn't tell an outside site where it came from.
-    "react/jsx-no-target-blank": "error",
     "react/jsx-no-useless-fragment": "error",
     "react/self-closing-comp": "error",
-
-    // Everything clickable should also work with a keyboard and a screen reader.
-    "jsx-a11y/anchor-is-valid": "error",
-    "jsx-a11y/click-events-have-key-events": "error",
-    "jsx-a11y/label-has-associated-control": "error",
-    "jsx-a11y/no-static-element-interactions": "error",
   },
-}
+  overrides: [
+    {
+      files: ["packages/cubit/src/theme/**", "packages/cubit/lint/**"],
+      rules: { "cubit/no-raw-color": "off" },
+    },
+  ],
+});

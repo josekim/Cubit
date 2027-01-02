@@ -1,0 +1,22 @@
+version: 2
+updates:
+  # Each update waits until a release is three days old. Only packages released together are
+  # grouped, because one old enough package in a group lets the newer ones in with it.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 3
+    groups:
+      panda:
+        patterns: ["@pandacss/*"]
+      storybook:
+        patterns: ["storybook", "@storybook/*"]
+  # Keeps the pinned commits in the workflow current.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 3

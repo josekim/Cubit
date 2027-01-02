@@ -13,9 +13,17 @@
     // Each file must compile on its own, which Vite and Next.js rely on.
     "isolatedModules": true,
     "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
     "skipLibCheck": true,
     "noEmit": true
   },
   // TypeScript skips folders that start with a dot unless they are named.
-  "include": ["packages/*/src", "packages/*/.storybook/**/*", "packages/*/*.ts"]
+  "include": [
+    "*.ts",
+    "packages/*/src",
+    "packages/*/scripts",
+    "packages/*/lint",
+    "packages/*/.storybook/**/*",
+    "packages/*/*.ts"
+  ]
 }

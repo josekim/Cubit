@@ -1,0 +1,6 @@
+@layer reset, base, tokens, recipes, utilities;
+
+:root {
+  /* The name this copy of Archivo goes by. */
+  --fonts-body: "Archivo Variable", sans-serif;
+}

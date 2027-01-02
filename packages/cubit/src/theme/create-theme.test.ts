@@ -1,0 +1,47 @@
+import { expect, test, vi } from "vitest";
+import { colors } from "./colors.ts";
+import { contrastRatio, findContrastProblems } from "./contrast.ts";
+import { createTheme } from "./create-theme.ts";
+
+test("measures contrast the way WCAG does", () => {
+  expect(contrastRatio("#000000", "#ffffff")).toBe(21);
+  // The lightest gray that passes on white, and the first one that doesn't.
+  expect(contrastRatio("#767676", "#ffffff")).toBeGreaterThan(4.5);
+  expect(contrastRatio("#777777", "#ffffff")).toBeLessThan(4.5);
+});
+
+test("Cubit's own colors are readable in light and dark", () => {
+  expect(findContrastProblems(colors)).toEqual([]);
+});
+
+test("a theme only changes the colors it names", () => {
+  const accent = { light: "#7a3fb8", dark: "#c9a2f2" };
+  const theme = createTheme({ colors: { accent } });
+
+  expect(theme.theme.extend.tokens).toEqual({
+    fonts: {},
+    radii: {},
+    fontSizes: {},
+    lineHeights: {},
+  });
+  expect(theme.theme.extend.semanticTokens).toEqual({
+    colors: {
+      accent: {
+        DEFAULT: { value: { base: accent.light, _dark: accent.dark, _light: accent.light } },
+      },
+    },
+  });
+});
+
+test("a theme that is hard to read gets a warning, even for only one mode", () => {
+  const warn = vi.spyOn(console, "warn").mockReturnValue();
+
+  createTheme({ colors: { "text.muted": { light: "#6b5f58", dark: "#6b5f58" } } });
+  expect(warn).toHaveBeenCalledWith(
+    expect.stringMatching(/dark: text\.muted on page is 3\.\d+, needs 4\.5/),
+  );
+  expect(warn).not.toHaveBeenCalledWith(expect.stringContaining("light:"));
+
+  createTheme({ colors: { text: { light: "oklch(0.2 0 0)", dark: "#ffffff" } } });
+  expect(warn).toHaveBeenLastCalledWith(expect.stringContaining("can't be measured"));
+});
