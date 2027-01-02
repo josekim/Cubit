@@ -133,8 +133,8 @@ again.
 
 ### Once, before the first release
 
-npm only trusts a workflow for a package that exists, so this reserves the name first. It uploads an
-empty package for approval, which you reject. Only npm's own `0.0.0-stage` placeholder stays.
+npm only trusts a workflow for a package that exists, so this reserves the name first by uploading an
+empty package for approval. For every new package, npm also makes a public placeholder, `0.0.0-stage`.
 
 1. npm shows your account's email address to anyone who looks up the package. To keep yours private,
    change it in [your profile](https://docs.npmjs.com/managing-your-profile-settings/) first.
@@ -147,12 +147,13 @@ empty package for approval, which you reject. Only npm's own `0.0.0-stage` place
    npx npm@11.21.3 stage publish --access public
    ```
 
-3. Open **Staged Packages** in your npm account and reject `0.0.0`.
-4. In the package's settings on npm, add a trusted publisher: GitHub Actions, user `josekim`, repository
+3. In the package's settings on npm, add a trusted publisher: GitHub Actions, user `josekim`, repository
    `Cubit`, workflow `release.yml`, no environment. Leave `npm publish` off, so that every release needs
    your approval. Do this on the day of the release, because npm drops it if nothing is published
    within two days.
-5. Under **Publishing access**, choose "Require two-factor authentication and disallow tokens".
+4. Under **Publishing access**, choose "Require two-factor authentication and disallow tokens".
+5. Open **Staged Packages** in your npm account and reject `0.0.0`. If npm didn't allow steps 3 and 4
+   while it was waiting, approve it instead, and then do them. It's empty, so that does no harm.
 
 ## Security
 
