@@ -1,8 +1,5 @@
-import { css } from "../../styled-system/css/index.js";
-import { type ButtonLook, buttonLook } from "./button-look.ts";
+import { announcement, type ButtonStyleProps, buttonStyles } from "./button.styles.ts";
 import type { RootProps } from "../props.ts";
-
-const announcement = css({ srOnly: true });
 
 type Pending =
   | {
@@ -13,7 +10,7 @@ type Pending =
     }
   | { pending?: never; pendingText?: never };
 
-export type ButtonProps = ButtonLook &
+export type ButtonProps = ButtonStyleProps &
   Pending &
   Omit<RootProps<"button">, "aria-busy" | "aria-disabled" | "type"> & {
     /** Keeps the button reachable, so people can find it. Say nearby why it can't be used. */
@@ -49,7 +46,7 @@ export function Button({
     <>
       <button
         {...props}
-        className={buttonLook(variant)}
+        className={buttonStyles(variant)}
         type={type === "submit" && !inert ? "submit" : "button"}
         aria-disabled={inert || undefined}
         aria-busy={pending === true || undefined}

@@ -17,15 +17,20 @@ tokens or a component.
 `src/skip-link` is a small one to copy.
 
 - Put it in a folder named after it, such as `src/menu-item`, with `menu-item.tsx`,
-  `menu-item.stories.tsx` and, if it needs one, `menu-item.test.tsx`. Then export it from `src/index.ts`.
-- Style with `css()` on a plain element, with one `css()` call for each variant, as in `src/card/card.tsx`.
+  `menu-item.styles.ts`, `menu-item.stories.tsx` and, if it needs one, `menu-item.test.tsx`. Then
+  export it from `src/index.ts`.
+- Put all of its styling in the `.styles.ts` file, and only markup and behavior in the `.tsx` file.
+  Lint checks this. When it has variants, export a function that returns the class names, such as
+  `cardStyles(tone)`.
+- Style with `css()` on a plain element, with one `css()` call for each variant, as in
+  `src/card/card.styles.ts`.
   Don't use `styled()`, `cva()` or JSX patterns inside Cubit: the build turns `css()` into plain class
   names, but `styled()` adds about 8 kB of JavaScript to an app, and `cva()` about 2 kB. A variant
   can't change a property that the base already sets.
 - Take props from `RootProps<"button">`, and put `className` after `{...props}`. Apps can't restyle
   a component, so its contrast and focus ring stay intact.
 - For a dialog, menu or anything else with hard keyboard behavior, use `@base-ui/react` and style its
-  parts, as in `src/dialog/dialog.tsx`. Anything that opens above the page gets `zIndex: "overlay"`,
+  parts, as in `src/dialog`. Anything that opens above the page gets `zIndex: "overlay"`,
   and toasts get `"toast"`. What opens later then sits on top. Do hover, layout and simple motion in CSS.
 - Use only the color names in `colors.ts`. To put a color on a new background, add the pairing to
   `contrast.ts`.

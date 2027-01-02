@@ -1,23 +1,5 @@
-import { css } from "../../styled-system/css/index.js";
+import { type CardTone, cardStyles } from "./card.styles.ts";
 import type { RootProps } from "../props.ts";
-
-const base = css({
-  display: "flex",
-  flexDirection: "column",
-  gap: "4",
-  p: "6",
-  borderRadius: "lg",
-  color: "text",
-});
-
-const plain = css({ bg: "surface", border: "subtle" });
-const tones = {
-  plain,
-  quiet: css({ bg: "surface.sunken" }),
-  accent: css({ bg: "accent.subtle" }),
-  // The same colors, which are dark inside data-theme="dark".
-  dark: plain,
-};
 
 export interface CardProps extends RootProps<"div"> {
   /**
@@ -27,7 +9,7 @@ export interface CardProps extends RootProps<"div"> {
    * - `dark`: the one thing to see first. Everything inside it switches to the theme's dark colors.
    *   Don't put two next to each other.
    */
-  tone?: keyof typeof tones;
+  tone?: CardTone;
 }
 
 /**
@@ -39,7 +21,7 @@ export function Card({ tone = "plain", ...props }: CardProps) {
   return (
     <div
       {...props}
-      className={`${base} ${tones[tone]}`}
+      className={cardStyles(tone)}
       data-theme={tone === "dark" ? "dark" : undefined}
     />
   );

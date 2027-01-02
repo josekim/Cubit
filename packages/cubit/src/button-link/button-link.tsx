@@ -1,11 +1,11 @@
 import type { ComponentProps, ElementType, JSXElementConstructor } from "react";
-import { type ButtonLook, buttonLook } from "../button/button-look.ts";
+import { type ButtonStyleProps, buttonStyles } from "../button/button.styles.ts";
 import type { RootProps } from "../props.ts";
 
 /** A plain link, or a component that renders one and takes the same kind of props. */
 type LinkElement = "a" | JSXElementConstructor<{ href: string; className?: string }>;
 
-export type ButtonLinkProps<Link extends LinkElement = "a"> = ButtonLook &
+export type ButtonLinkProps<Link extends LinkElement = "a"> = ButtonStyleProps &
   RootProps<Link> & {
     href: ComponentProps<Link>["href"];
     /** Your router's link, such as the one from `next/link`. Without it, this is a plain `<a>`. */
@@ -24,5 +24,5 @@ export function ButtonLink<Link extends LinkElement = "a">({
   ...props
 }: ButtonLinkProps<Link>) {
   const Root: ElementType = as ?? "a";
-  return <Root {...props} className={buttonLook(variant)} />;
+  return <Root {...props} className={buttonStyles(variant)} />;
 }

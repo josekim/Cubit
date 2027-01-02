@@ -1,18 +1,5 @@
-import { css } from "../../styled-system/css/index.js";
+import { root } from "./skip-link.styles.ts";
 import type { RootProps } from "../props.ts";
-
-const root = css({
-  position: "fixed",
-  top: "2",
-  insetInlineStart: "2",
-  zIndex: "skipLink",
-  p: "3",
-  borderRadius: "md",
-  bg: "accent",
-  color: "onAccent",
-  // Off screen, not hidden, so the keyboard can still reach it.
-  "&:not(:focus)": { transform: "translateY(-200%)" },
-});
 
 export interface SkipLinkProps extends Omit<RootProps<"a">, "href"> {
   /** The `id` of the page's `<main>` element. */

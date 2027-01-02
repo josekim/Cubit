@@ -41,7 +41,7 @@ const variants = {
   }),
 };
 
-export interface ButtonLook {
+export interface ButtonStyleProps {
   /**
    * - `primary`: the main action. Use at most one in each section.
    * - `text`: every other action, such as Cancel, Edit or Undo.
@@ -50,6 +50,9 @@ export interface ButtonLook {
 }
 
 /** What Button and ButtonLink share. */
-export function buttonLook(variant: NonNullable<ButtonLook["variant"]>) {
+export function buttonStyles(variant: NonNullable<ButtonStyleProps["variant"]>) {
   return `${base} ${variants[variant]}`;
 }
+
+/** Read out by a screen reader, and never shown. */
+export const announcement = css({ srOnly: true });
