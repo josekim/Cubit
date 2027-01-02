@@ -1,7 +1,13 @@
 import type { Colors, ColorName } from "./colors.ts";
 
+interface Pairing {
+  minimum: 4.5 | 3;
+  foreground: ColorName[];
+  background: ColorName[];
+}
+
 /** What may sit on what. WCAG AA asks for 4.5 for text, and 3 for control borders and focus rings. */
-const pairs: { minimum: 4.5 | 3; foreground: ColorName[]; background: ColorName[] }[] = [
+const pairs: Pairing[] = [
   {
     minimum: 4.5,
     foreground: [
@@ -34,6 +40,19 @@ const pairs: { minimum: 4.5 | 3; foreground: ColorName[]; background: ColorName[
     foreground: ["category.1", "category.2", "category.3", "category.4"],
     background: ["page", "surface", "surface.sunken", "accent.subtle"],
   },
+  // The words in a pill, on its own tint and on the plain one.
+  { minimum: 4.5, foreground: ["category.1"], background: ["categorySubtle.1", "surface"] },
+  { minimum: 4.5, foreground: ["category.2"], background: ["categorySubtle.2", "surface"] },
+  { minimum: 4.5, foreground: ["category.3"], background: ["categorySubtle.3", "surface"] },
+  { minimum: 4.5, foreground: ["category.4"], background: ["categorySubtle.4", "surface"] },
+  // A line of this color goes around the marker.
+  { minimum: 3, foreground: ["marker"], background: ["surface"] },
+];
+
+/** Without its outline, a progress bar's empty part and marker have to stand out by themselves. */
+const pairsWithoutBarOutline: Pairing[] = [
+  { minimum: 3, foreground: ["surface.hover"], background: ["page", "surface", "surface.sunken"] },
+  { minimum: 3, foreground: ["marker"], background: ["surface.hover", "accent"] },
 ];
 
 const canMeasure = (color: string) => /^#[\da-f]{6}$/i.test(color);
@@ -54,9 +73,12 @@ export function contrastRatio(a: string, b: string) {
 }
 
 /** One line for every pairing that is too close or can't be measured, in light and in dark. */
-export function findContrastProblems(colors: Colors) {
+export function findContrastProblems(colors: Colors, { barOutline = true } = {}) {
   const problems: string[] = [];
-  for (const { minimum, foreground, background } of pairs) {
+  for (const { minimum, foreground, background } of [
+    ...pairs,
+    ...(barOutline ? [] : pairsWithoutBarOutline),
+  ]) {
     for (const mode of ["light", "dark"] as const) {
       for (const front of foreground) {
         for (const back of background) {

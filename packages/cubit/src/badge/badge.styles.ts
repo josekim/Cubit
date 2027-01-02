@@ -32,10 +32,46 @@ const categories = {
   4: css({ _before: { bg: "category.4" } }),
 };
 
+const pill = css({
+  // Keeps its own width in a column that stretches its children.
+  display: "inline-block",
+  w: "fit",
+  px: "2",
+  borderRadius: "full",
+  textStyle: "sm",
+  fontWeight: "strong",
+  letterSpacing: "body",
+  // High contrast mode drops the background, so the edge has to show.
+  _highContrast: { border: "control" },
+});
+
+const words = {
+  1: css({ color: "category.1" }),
+  2: css({ color: "category.2" }),
+  3: css({ color: "category.3" }),
+  4: css({ color: "category.4" }),
+};
+
+const tints = {
+  1: css({ bg: "categorySubtle.1" }),
+  2: css({ bg: "categorySubtle.2" }),
+  3: css({ bg: "categorySubtle.3" }),
+  4: css({ bg: "categorySubtle.4" }),
+};
+
+const plain = css({ bg: "surface" });
+
 export type BadgeTone = keyof typeof tones;
 export type BadgeCategory = keyof typeof categories;
+export type BadgeVariant = "dot" | "pill" | "plainPill";
 
 /** A category's color replaces the tone's. */
-export function badgeStyles(tone: BadgeTone, category?: BadgeCategory) {
-  return `${base} ${category ? categories[category] : tones[tone]}`;
+export function badgeStyles(tone: BadgeTone, category?: BadgeCategory, variant?: BadgeVariant) {
+  if (category === undefined) {
+    return `${base} ${tones[tone]}`;
+  }
+  if (variant === "pill" || variant === "plainPill") {
+    return `${pill} ${words[category]} ${variant === "pill" ? tints[category] : plain}`;
+  }
+  return `${base} ${categories[category]}`;
 }

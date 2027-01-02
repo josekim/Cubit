@@ -53,7 +53,8 @@ pass: a change you can't explain is a bug.
 - There is one filled button style. Other actions are underlined text, with no outlined buttons and
   no icons inside buttons.
 - There is no red. Show a state with words in the normal text color and a small `status` dot, never
-  with colored text or a colored background.
+  with colored text or a colored background. Only a `Badge` pill has those, and it names a kind of
+  thing, not a state.
 - Style with token names only, because apps bring their own themes. `data-theme` also works on part
   of a page, so never assume the whole page is light or dark.
 

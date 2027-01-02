@@ -27,7 +27,12 @@ export interface ProgressProps extends Omit<
   /** The amount in words, such as "12 of 40 books". Without it, this is a percentage. */
   valueText?: string;
   /** Marks a point to compare with, such as where you'd be at a steady pace. */
-  marker?: { value: number; label: string };
+  marker?: {
+    value: number;
+    label: string;
+    /** Hides the label, for when text nearby already says it. It's still read out. */
+    hideLabel?: boolean;
+  };
 }
 
 /**
@@ -78,16 +83,15 @@ export function Progress({
               transform="translate(-1.5)"
               width="3"
               height="100%"
-              fill="currentColor"
               className={line}
             />
           </svg>
         )}
       </div>
       {marker && (
-        <p id={`${id}-marker`} className={key}>
+        <p id={`${id}-marker`} className={marker.hideLabel ? hidden : key}>
           <svg aria-hidden width="3" className={keyLine}>
-            <rect width="3" height="100%" fill="currentColor" className={line} />
+            <rect width="3" height="100%" className={line} />
           </svg>
           {marker.label}
         </p>

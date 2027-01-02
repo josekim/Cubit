@@ -1,4 +1,4 @@
-import { type Colors, colors, toColorTokens } from "./colors.ts";
+import { type Colors, colors, perTheme, toColorTokens } from "./colors.ts";
 import { findContrastProblems } from "./contrast.ts";
 import { toControlHeights } from "./control-heights.ts";
 
@@ -15,6 +15,23 @@ export interface Theme {
   text?: Partial<Record<TextSize, { size: string; lineHeight: string }>>;
   /** Heights of the things you press. Compact grows to the default one on a touch screen. */
   controlHeight?: { default: string; compact: string };
+  /** The bar in `Progress`. What's left out keeps Cubit's look. */
+  progress?: {
+    /** As a CSS length. */
+    height?: string;
+    /**
+     * False drops the line around the bar and its marker. The line is what makes the empty part easy
+     * to see, so this warns when the colors aren't clear enough without it.
+     */
+    outline?: boolean;
+    /** Rounds the end of the filled part and of the marker. */
+    rounded?: boolean;
+    /**
+     * Slides to a new amount instead of jumping, such as `{ duration: "600ms" }`. It never slides for
+     * people who ask for less motion, or in Firefox, which can't do it.
+     */
+    slide?: { duration: string; easing?: string };
+  };
   /** Corner sizes, as CSS lengths. */
   radii?: Partial<Record<"xs" | "sm" | "md" | "lg" | "xl" | "2xl", string>>;
 }
@@ -32,7 +49,10 @@ function toTokens(values: Record<string, string | undefined> = {}) {
  * so this warns when the theme's are too close to read, and leaves the decision to its author.
  */
 export function createTheme(theme: Theme) {
-  const problems = findContrastProblems({ ...colors, ...theme.colors });
+  const problems = findContrastProblems(
+    { ...colors, ...theme.colors },
+    { barOutline: theme.progress?.outline },
+  );
   if (problems.length > 0) {
     console.warn(
       `Cubit: this theme has colors that may be hard to read:\n- ${problems.join("\n- ")}`,
@@ -40,7 +60,8 @@ export function createTheme(theme: Theme) {
   }
 
   const text = Object.entries(theme.text ?? {});
-  const { controlHeight } = theme;
+  const { controlHeight, progress } = theme;
+  const noOutline = progress?.outline === false;
 
   return {
     name: "cubit-theme",
@@ -48,15 +69,27 @@ export function createTheme(theme: Theme) {
       extend: {
         tokens: {
           fonts: toTokens(theme.fonts),
-          radii: toTokens(theme.radii),
+          radii: {
+            ...toTokens(theme.radii),
+            ...(progress?.rounded && {
+              bar: { fill: { value: "999px" }, marker: { value: "1.5px" } },
+            }),
+          },
           fontSizes: toTokens(Object.fromEntries(text.map(([name, { size }]) => [name, size]))),
           lineHeights: toTokens(
             Object.fromEntries(text.map(([name, { lineHeight }]) => [name, lineHeight])),
           ),
+          ...(progress?.height && { sizes: toTokens({ bar: progress.height }) }),
+          ...(noOutline && { borderWidths: toTokens({ marker: "0" }) }),
+          ...(progress?.slide && {
+            durations: toTokens({ bar: progress.slide.duration }),
+            easings: toTokens({ bar: progress.slide.easing }),
+          }),
         },
         semanticTokens: {
           colors: toColorTokens(theme.colors ?? {}),
           ...(controlHeight && { sizes: { control: toControlHeights(controlHeight) } }),
+          ...(noOutline && { borders: { bar: perTheme("none", "none") } }),
         },
       },
     },

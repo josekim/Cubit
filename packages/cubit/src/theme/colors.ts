@@ -67,11 +67,18 @@ export const colors = {
   "status.pending": { light: "#ffb800", dark: "#ffb800" },
   /** Dot beside any other status. */
   "status.info": { light: "#0069a8", dark: "#0069a8" },
-  /** Dots that tell kinds of things apart. They mean nothing by themselves. */
+  /** Dots and the words in pills, to tell kinds of things apart. They mean nothing by themselves. */
   "category.1": { light: "#0f766e", dark: "#2dbfae" },
   "category.2": { light: "#8b4a86", dark: "#cf8fca" },
   "category.3": { light: "#8a5a3c", dark: "#cf9a78" },
   "category.4": { light: "#4f6390", dark: "#93a8d8" },
+  /** The line that `Progress` can draw to compare with. */
+  marker: { light: "#0c0a09", dark: "#fbfaf9" },
+  /** Behind the words in a category's pill. */
+  "categorySubtle.1": { light: "#d8eeeb", dark: "#123330" },
+  "categorySubtle.2": { light: "#f3e4f1", dark: "#3b2439" },
+  "categorySubtle.3": { light: "#f6e8df", dark: "#3c281c" },
+  "categorySubtle.4": { light: "#e3e8f4", dark: "#242d42" },
   /** Dims the page behind a dialog. */
   backdrop: { light: "#0c0a0999", dark: "#0c0a0999" },
 } as const satisfies Record<string, ThemeColor>;
