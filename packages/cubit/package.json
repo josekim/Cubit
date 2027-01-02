@@ -1,11 +1,19 @@
 {
-  "name": "cubit",
-  "version": "0.0.0",
-  "private": true,
+  "name": "@josekim/cubit",
+  "version": "0.1.0",
+  "description": "A personal React design system, built on Panda CSS",
+  "homepage": "https://github.com/josekim/Cubit#readme",
+  "bugs": "https://github.com/josekim/Cubit/issues",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/josekim/Cubit.git",
+    "directory": "packages/cubit"
+  },
   "files": [
     "dist",
     "lint",
+    "!lint/*.test.ts",
     "styled-system"
   ],
   "type": "module",
@@ -67,6 +75,10 @@
       "types": "./styled-system/recipes/*.d.ts",
       "default": "./styled-system/recipes/*.js"
     }
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   },
   "scripts": {
     "prepare": "panda codegen",

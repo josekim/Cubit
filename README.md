@@ -78,10 +78,11 @@ reader too.
 [`examples/next`](examples/next) and [`examples/vite`](examples/vite) are complete, small setups. In
 short:
 
-1. Set `designSystem: "cubit"` in `panda.config.ts`, and add Panda's PostCSS or Vite plugin.
-2. Put `@layer reset, base, tokens, recipes, utilities;` in the main CSS file.
-3. Extend `cubit/lint` in `oxlint.config.ts`.
-4. Run `tsc` and `oxlint` in CI, because a Vite build checks neither.
+1. Install it with `pnpm add @josekim/cubit` and `pnpm add -D @pandacss/dev oxlint`.
+2. Set `designSystem: "@josekim/cubit"` in `panda.config.ts`, and add Panda's PostCSS or Vite plugin.
+3. Put `@layer reset, base, tokens, recipes, utilities;` in the main CSS file.
+4. Extend `@josekim/cubit/lint` in `oxlint.config.ts`.
+5. Run `tsc` and `oxlint` in CI, because a Vite build checks neither.
 
 The default look is warm neutrals, near-black buttons and big rounded panels, in Archivo. Cubit
 doesn't ship the font, so load it in the app, for example with `next/font`, and pass it on:
@@ -91,10 +92,10 @@ For its own look, an app passes its colors, fonts, text sizes, control heights a
 Cubit's value. See [the Vite example](examples/vite/panda.config.ts).
 
 ```ts
-import { createTheme } from "cubit/theme";
+import { createTheme } from "@josekim/cubit/theme";
 
 export default defineConfig({
-  designSystem: "cubit",
+  designSystem: "@josekim/cubit",
   presets: [createTheme({ colors: { focus: { light: "#5f25b0", dark: "#d0b2ff" } } })],
 });
 ```
@@ -109,6 +110,42 @@ An app that already has global styles moves them into a layer, or they override 
 @import "./app.css" layer(app);
 ```
 
+## Releasing
+
+Releases come only from GitHub Actions, never from a laptop, and there is no npm token to leak. Each
+one waits on npm until an owner approves it with two-factor sign-in.
+
+1. Change `version` in `packages/cubit/package.json` in a pull request, and merge it. Before 1.0, raise
+   the middle number when an app has to change something, and the last number otherwise.
+2. [Create a GitHub release](https://github.com/josekim/Cubit/releases/new) with a new tag such as
+   `v0.1.0`, on `main`. It has to match `version`.
+3. When the `Release` workflow is done, open **Staged Packages** in your npm account and approve it.
+
+If the workflow fails, nothing reached npm. Fix it, delete the release and its tag, and create them
+again.
+
+### Once, before the first release
+
+npm only trusts a workflow for a package that exists, so this reserves the name first. It uploads an
+empty package for approval, which you reject. Only npm's own `0.0.0-stage` placeholder stays.
+
+1. Turn on [two-factor sign-in](https://docs.npmjs.com/configuring-two-factor-authentication) on npm.
+2. In an empty folder:
+
+   ```sh
+   npm init -y
+   npm pkg set name=@josekim/cubit version=0.0.0
+   npx npm@11.21.3 login
+   npx npm@11.21.3 stage publish --access public
+   ```
+
+3. Open **Staged Packages** in your npm account and reject `0.0.0`.
+4. In the package's settings on npm, add a trusted publisher: GitHub Actions, user `josekim`, repository
+   `Cubit`, workflow `release.yml`, no environment. Leave `npm publish` off, so that every release needs
+   your approval. Do this on the day of the release, because npm drops it if nothing is published
+   within two days.
+5. Under **Publishing access**, choose "Require two-factor authentication and disallow tokens".
+
 ## Security
 
 - Cubit works with a strict content security policy. It adds no inline styles or scripts, and CI checks
@@ -116,3 +153,5 @@ An app that already has global styles moves them into a layer, or they override 
 - The shared lint setup blocks raw HTML, `eval` and `javascript:` links.
 - Install scripts are off, new releases of a dependency wait three days, and CI fails on known serious
   vulnerabilities.
+- Releases carry [provenance](https://docs.npmjs.com/generating-provenance-statements), which shows the
+  commit and workflow that built them.

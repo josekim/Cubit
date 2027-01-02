@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Dialog } from "cubit";
+import { Button, Dialog } from "@josekim/cubit";
 import { useState } from "react";
 
 export function GoalDialog() {
