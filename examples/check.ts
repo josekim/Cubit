@@ -155,6 +155,14 @@ async function checkApp({
     await page.getByLabel("Shelf").selectOption("Mystery");
     await page.getByText("Show it to friends").click();
     assert.ok(await page.getByLabel("Show it to friends").isChecked(), `${name}: checks the box`);
+    // High contrast mode drops the color behind the tick.
+    await page.emulateMedia({ forcedColors: "active" });
+    const tick = await page.getByLabel("Show it to friends").evaluate((box) => ({
+      color: getComputedStyle(box.nextElementSibling!).stroke,
+      behind: getComputedStyle(box).backgroundColor,
+    }));
+    assert.notEqual(tick.color, tick.behind, `${name}: the tick shows in high contrast mode`);
+    await page.emulateMedia({ forcedColors: "none" });
     const { appearance, height } = await page.getByLabel("Title").evaluate((field) => ({
       appearance: getComputedStyle(field).appearance,
       height: field.getBoundingClientRect().height,

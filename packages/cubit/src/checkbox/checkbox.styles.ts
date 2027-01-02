@@ -21,6 +21,9 @@ export const frame = css({
   w: "icon.lg",
   h: "icon.lg",
   marginBlock: "[calc((1lh - token(sizes.icon.lg)) / 2)]",
+  // For the tick. High contrast mode changes it here, but wouldn't on the tick itself.
+  color: "onAccent",
+  "&:has(:disabled)": { color: "text.muted" },
 });
 export const box = css({
   appearance: "none",
@@ -41,10 +44,8 @@ export const tick = css({
   w: "full",
   h: "full",
   fill: "none",
-  color: "onAccent",
   stroke: "currentColor",
   strokeWidth: "thick",
   pointerEvents: "none",
   ":not(:checked) + &": { display: "none" },
-  ":disabled + &": { color: "text.muted" },
 });
