@@ -1,8 +1,8 @@
 import { fileURLToPath } from "node:url";
 
 // The elements that jsx-a11y has something to say about. It only knows lowercase tags, so without
-// this it skips `styled.button`. Cubit components belong here too once they exist, such as
-// `Button: "button"`, so that a button without a label is reported.
+// this it skips `styled.button`. Cubit components belong here too, so that a button without a label is
+// reported.
 const styledElements = `
   a area article aside audio blockquote button canvas dd details dialog div dl dt em
   fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 header hr iframe img input label
@@ -26,7 +26,11 @@ const config = {
   ],
   settings: {
     "jsx-a11y": {
-      components: Object.fromEntries(styledElements.map((name) => [`styled.${name}`, name])),
+      components: {
+        ...Object.fromEntries(styledElements.map((name) => [`styled.${name}`, name])),
+        Button: "button",
+        ButtonLink: "a",
+      },
     },
   },
   rules: {
@@ -68,6 +72,7 @@ const config = {
 
     "cubit/no-focus-removal": "error",
     "cubit/no-raw-color": "error",
+    "cubit/prefer-component": "error",
 
     // Ways to run injected scripts.
     "no-eval": "error",

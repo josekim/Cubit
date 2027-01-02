@@ -67,6 +67,11 @@ export const colors = {
   "status.pending": { light: "#ffb800", dark: "#ffb800" },
   /** Dot beside any other status. */
   "status.info": { light: "#0069a8", dark: "#0069a8" },
+  /** Dots that tell kinds of things apart. They mean nothing by themselves. */
+  "category.1": { light: "#0f766e", dark: "#2dbfae" },
+  "category.2": { light: "#8b4a86", dark: "#cf8fca" },
+  "category.3": { light: "#8a5a3c", dark: "#cf9a78" },
+  "category.4": { light: "#4f6390", dark: "#93a8d8" },
   /** Dims the page behind a dialog. */
   backdrop: { light: "#0c0a0999", dark: "#0c0a0999" },
 } as const satisfies Record<string, ThemeColor>;

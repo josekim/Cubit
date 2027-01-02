@@ -16,14 +16,23 @@ const pairs: { minimum: 4.5 | 3; foreground: ColorName[]; background: ColorName[
   },
   { minimum: 4.5, foreground: ["onAccent"], background: ["accent", "accent.hover"] },
   { minimum: 4.5, foreground: ["onDanger"], background: ["danger", "danger.hover"] },
-  { minimum: 4.5, foreground: ["text", "accent.text"], background: ["accent.subtle"] },
+  {
+    minimum: 4.5,
+    foreground: ["text", "text.muted", "accent.text"],
+    background: ["accent.subtle"],
+  },
   { minimum: 4.5, foreground: ["text", "danger.text"], background: ["danger.subtle"] },
   { minimum: 4.5, foreground: ["text", "success.text"], background: ["success.subtle"] },
   { minimum: 4.5, foreground: ["text", "warning.text"], background: ["warning.subtle"] },
   {
     minimum: 3,
     foreground: ["focus", "border.control", "accent", "danger"],
-    background: ["page", "surface", "surface.hover", "surface.sunken"],
+    background: ["page", "surface", "surface.hover", "surface.sunken", "accent.subtle"],
+  },
+  {
+    minimum: 3,
+    foreground: ["category.1", "category.2", "category.3", "category.4"],
+    background: ["page", "surface", "surface.sunken", "accent.subtle"],
   },
 ];
 

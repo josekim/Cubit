@@ -39,3 +39,12 @@ tester.run("no-focus-removal", plugin.rules["no-focus-removal"], {
     { code: `<button style={{ outline: "0" }} />`, errors: 1 },
   ],
 });
+
+tester.run("prefer-component", plugin.rules["prefer-component"], {
+  valid: [`<Button>Save</Button>`, `<styled.button type="button">Save</styled.button>`],
+  invalid: [
+    { code: `<button type="button">Save</button>`, errors: [{ message: /Use `Button`/ }] },
+    { code: `<progress value={1} />`, errors: 1 },
+    { code: `<dialog open />`, errors: 1 },
+  ],
+});

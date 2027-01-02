@@ -78,6 +78,7 @@
     "build-storybook": "storybook build"
   },
   "dependencies": {
+    "@base-ui/react": "1.10.0",
     "@pandacss/eslint-plugin": "2.8.0"
   },
   "devDependencies": {
@@ -102,7 +103,8 @@
   "peerDependencies": {
     "@pandacss/dev": "^2.8.0",
     "oxlint": "^1.100.0",
-    "react": ">=19"
+    "react": ">=19",
+    "react-dom": ">=19"
   },
   "peerDependenciesMeta": {
     "oxlint": {

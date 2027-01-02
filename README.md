@@ -1,7 +1,7 @@
 # Cubit
 
-A personal React design system, built on [Panda CSS](https://panda-css.com). The foundation is in
-place: tokens, themes, accessibility rules and the package build. The components come next.
+A personal React design system, built on [Panda CSS](https://panda-css.com). It comes with
+tokens, themes, accessibility rules and its first components.
 
 ## Setup
 
@@ -24,6 +24,21 @@ pnpm exec playwright install chromium # once, for the browser tests
 | `pnpm format`         | Formats every file                                                          |
 
 The same checks, plus a Storybook build, run on every pull request.
+
+## Components
+
+| To…                                             | Use          | Instead, for…                                       |
+| ----------------------------------------------- | ------------ | --------------------------------------------------- |
+| start an action on this page                    | `Button`     | going to another page: `ButtonLink`                 |
+| go to another page as the main next step        | `ButtonLink` | a link within a sentence: a normal `<a>`            |
+| group one item or a few related facts           | `Card`       | many similar records: a list                        |
+| show how far along something is                 | `Progress`   | one button's action: `Button` with `pending`        |
+| label something with a short status or category | `Badge`      | something to press: `Button`                        |
+| ask for a decision or a short task              | `Dialog`     | anything that can be undone: do it, then offer Undo |
+| let keyboard users skip the navigation          | `SkipLink`   | other links: a normal `<a>`                         |
+
+`pnpm storybook` shows each one in all its states. `ButtonLink` takes your router's link, so pages change
+without a reload: `<ButtonLink as={Link} href="/log">`.
 
 ## What Cubit takes care of
 

@@ -24,6 +24,10 @@ export const tokens = defineTokens({
   sizes: {
     0: { value: "0rem" },
     full: { value: "100%" },
+    /** As wide as its contents. */
+    fit: { value: "fit-content" },
+    dot: { value: "0.5rem" },
+    bar: { value: "0.75rem" },
     icon: { sm: { value: "1rem" }, md: { value: "1.25rem" }, lg: { value: "1.5rem" } },
     container: { sm: { value: "24rem" }, md: { value: "40rem" }, lg: { value: "64rem" } },
   },

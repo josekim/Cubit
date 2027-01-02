@@ -57,7 +57,7 @@ async function checkApp({ name, port, text, page: [light, dark] }: (typeof apps)
       await route.fulfill({ response, headers });
     });
     await page.goto(url);
-    await page.getByRole("heading").waitFor();
+    await page.getByRole("heading", { level: 1 }).waitFor();
     const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
 
     assert.equal(await background(), light, `${name}: light page color`);
@@ -91,6 +91,24 @@ async function checkApp({ name, port, text, page: [light, dark] }: (typeof apps)
       },
       `${name}: the skip link shows, with a focus ring and reduced motion`,
     );
+
+    // Real key presses, because only those close a dialog with Escape.
+    const opener = page.getByRole("button", { name: "Clear Books" });
+    await opener.focus();
+    await page.keyboard.press("Enter");
+    const dialog = page.getByRole("dialog", { name: "Clear all 12 books?" });
+    const focused = page.locator(":focus");
+    // Fails here if a dialog doesn't start on the safe choice.
+    await dialog.getByRole("button", { name: "Cancel" }).and(focused).waitFor();
+    for (const key of ["Tab", "Tab", "Tab", "Shift+Tab", "Shift+Tab"]) {
+      await page.keyboard.press(key);
+      assert.equal(await dialog.locator(":focus").count(), 1, `${name}: ${key} stays inside`);
+    }
+    await page.keyboard.press("Escape");
+    await dialog.waitFor({ state: "detached" });
+    // Fails here if closing a dialog doesn't return focus.
+    await opener.and(focused).waitFor();
+
     assert.deepEqual(violations, [], `${name}: works with a strict content security policy`);
     process.stdout.write(`✓ ${name}\n`);
   } finally {
