@@ -1,0 +1,14 @@
+import { css } from "../../styled-system/css/index.js";
+
+export const root = css({
+  position: "fixed",
+  top: "2",
+  insetInlineStart: "2",
+  zIndex: "skipLink",
+  p: "3",
+  borderRadius: "md",
+  bg: "accent",
+  color: "onAccent",
+  // Off screen, not hidden, so the keyboard can still reach it.
+  "&:not(:focus)": { transform: "translateY(-200%)" },
+});

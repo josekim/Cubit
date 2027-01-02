@@ -2,56 +2,8 @@
 
 import { Dialog as Base } from "@base-ui/react/dialog";
 import { type ReactNode, useRef } from "react";
-import { css } from "../../styled-system/css/index.js";
+import { backdrop, buttons, popup, titleStyle, viewport } from "./dialog.styles.ts";
 import { Button } from "../button/button.tsx";
-
-const fade = {
-  transitionProperty: "[opacity]",
-  transitionDuration: "base",
-  "&[data-starting-style], &[data-ending-style]": { opacity: "0" },
-} as const;
-
-const backdrop = css({
-  position: "fixed",
-  inset: "0",
-  zIndex: "overlay",
-  bg: "backdrop",
-  ...fade,
-});
-const viewport = css({
-  position: "fixed",
-  inset: "0",
-  zIndex: "overlay",
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-  p: "4",
-});
-const popup = css({
-  display: "flex",
-  flexDirection: "column",
-  gap: "4",
-  w: "container.md",
-  maxW: "full",
-  maxH: "full",
-  p: { base: "6", sm: "12" },
-  overflow: "auto",
-  overscrollBehavior: "contain",
-  bg: "surface",
-  color: "text",
-  _highContrast: { border: "control" },
-  borderRadius: "xl",
-  ...fade,
-});
-const titleStyle = css({ textStyle: "xl" });
-const buttons = css({
-  display: "flex",
-  flexWrap: "wrap",
-  alignItems: "center",
-  justifyContent: "flex-end",
-  gap: "6",
-  mt: "4",
-});
 
 export interface DialogProps {
   open: boolean;

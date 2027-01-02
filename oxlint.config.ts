@@ -79,6 +79,24 @@ export default defineConfig({
       },
     },
     {
+      // A component's styles go in a file of their own. Stories and tests may style what's around it.
+      files: ["packages/cubit/src/**/*.tsx"],
+      excludeFiles: ["**/*.stories.tsx", "**/*.test.tsx"],
+      rules: {
+        "no-restricted-imports": [
+          "error",
+          {
+            patterns: [
+              {
+                group: ["**/styled-system/**"],
+                message: "Put the styles in `<component>.styles.ts` and import them from there.",
+              },
+            ],
+          },
+        ],
+      },
+    },
+    {
       // The components that the rule points to.
       files: ["packages/cubit/src/{button,progress}/{button,progress}.tsx"],
       rules: { "cubit/prefer-component": "off" },
