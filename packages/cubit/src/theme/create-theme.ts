@@ -6,6 +6,20 @@ export type { ColorName, ThemeColor } from "./colors.ts";
 
 type TextSize = "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "button";
 
+/** What's left out keeps the shared size from `text.button` and `controlHeight`, and Cubit's weight and spacing. */
+export interface ButtonLook {
+  /** The smallest height, as a CSS length. The button still grows when its text wraps. */
+  height?: string;
+  /** Text size. Use rem, so it follows the reader's own setting. */
+  size?: string;
+  /** Without a unit, such as "1.25", so it grows with the text. */
+  lineHeight?: string;
+  /** From 1 to 1000, such as 700 for bold. The app's font has to include it. */
+  weight?: number;
+  /** As a CSS length. Use em, such as "0.02em", so it grows with the text. */
+  letterSpacing?: string;
+}
+
 export interface Theme {
   /** Each color needs a light and a dark value. The ones left out keep Cubit's. */
   colors?: Partial<Colors>;
@@ -15,6 +29,8 @@ export interface Theme {
   text?: Partial<Record<TextSize, { size: string; lineHeight: string }>>;
   /** Heights of the things you press. Compact grows to the default one on a touch screen. */
   controlHeight?: { default: string; compact: string };
+  /** How each kind of `Button` and `ButtonLink` looks, such as a bigger main action. */
+  button?: { primary?: ButtonLook; text?: ButtonLook };
   /** The bar in `Progress`. What's left out keeps Cubit's look. */
   progress?: {
     /** As a CSS length. */
@@ -36,10 +52,10 @@ export interface Theme {
   radii?: Partial<Record<"xs" | "sm" | "md" | "lg" | "xl" | "2xl", string>>;
 }
 
-function toTokens(values: Record<string, string | undefined> = {}) {
+function toTokens(values: Record<string, string | number | undefined> = {}) {
   return Object.fromEntries(
     Object.entries(values).flatMap(([name, value]) =>
-      value === undefined ? [] : [[name, { value }]],
+      value === undefined ? [] : [[name, { value: String(value) }]],
     ),
   );
 }
@@ -59,13 +75,22 @@ export function createTheme(theme: Theme) {
     );
   }
 
-  const tapProblem = theme.controlHeight && findTapProblem(theme.controlHeight.default);
-  if (tapProblem) {
-    console.warn(`Cubit: this theme's controlHeight.default is too small to tap: ${tapProblem}`);
+  const { primary, text: textButton } = theme.button ?? {};
+  for (const [name, height] of Object.entries({
+    "controlHeight.default": theme.controlHeight?.default,
+    "button.primary.height": primary?.height,
+    "button.text.height": textButton?.height,
+  })) {
+    const tapProblem = height && findTapProblem(height);
+    if (tapProblem) {
+      console.warn(`Cubit: this theme's ${name} is too small to tap: ${tapProblem}`);
+    }
   }
 
   const text = Object.entries(theme.text ?? {});
   const { controlHeight, progress } = theme;
+  const buttonTokens = (key: keyof ButtonLook) =>
+    toTokens({ primaryButton: primary?.[key], textButton: textButton?.[key] });
   const noOutline = progress?.outline === false;
 
   return {
@@ -80,10 +105,18 @@ export function createTheme(theme: Theme) {
               bar: { fill: { value: "999px" }, marker: { value: "1.5px" } },
             }),
           },
-          fontSizes: toTokens(Object.fromEntries(text.map(([name, { size }]) => [name, size]))),
-          lineHeights: toTokens(
-            Object.fromEntries(text.map(([name, { lineHeight }]) => [name, lineHeight])),
-          ),
+          fontSizes: {
+            ...toTokens(Object.fromEntries(text.map(([name, { size }]) => [name, size]))),
+            ...buttonTokens("size"),
+          },
+          lineHeights: {
+            ...toTokens(
+              Object.fromEntries(text.map(([name, { lineHeight }]) => [name, lineHeight])),
+            ),
+            ...buttonTokens("lineHeight"),
+          },
+          fontWeights: buttonTokens("weight"),
+          letterSpacings: buttonTokens("letterSpacing"),
           ...(progress?.height && { sizes: toTokens({ bar: progress.height }) }),
           ...(noOutline && { borderWidths: toTokens({ marker: "0" }) }),
           ...(progress?.slide && {
@@ -93,7 +126,10 @@ export function createTheme(theme: Theme) {
         },
         semanticTokens: {
           colors: toColorTokens(theme.colors ?? {}),
-          ...(controlHeight && { sizes: { control: toControlHeights(controlHeight) } }),
+          sizes: {
+            ...(controlHeight && { control: toControlHeights(controlHeight) }),
+            ...buttonTokens("height"),
+          },
           ...(noOutline && { borders: { bar: perTheme("none", "none") } }),
         },
       },

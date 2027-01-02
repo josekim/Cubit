@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
-import { chromium } from "playwright";
+import { chromium, type Locator } from "playwright";
 
 /**
  * Opens both built example apps in a browser, to catch what a passing build can hide: missing
@@ -10,9 +10,24 @@ import { chromium } from "playwright";
  * builds them first.
  */
 const apps = [
-  { name: "next", port: 4310, text: "16px", page: ["rgb(255, 255, 255)", "rgb(12, 10, 9)"] },
+  {
+    name: "next",
+    port: 4310,
+    text: "16px",
+    page: ["rgb(255, 255, 255)", "rgb(12, 10, 9)"],
+    primary: ["44px", "13px", "19.5px", "500", "0.598px"],
+    textButton: ["44px", "13px", "19.5px", "500", "0.598px"],
+  },
   // This one brings its own theme.
-  { name: "vite", port: 4311, text: "18px", page: ["rgb(251, 248, 255)", "rgb(26, 18, 38)"] },
+  {
+    name: "vite",
+    port: 4311,
+    text: "18px",
+    page: ["rgb(251, 248, 255)", "rgb(26, 18, 38)"],
+    primary: ["56px", "17px", "20.4px", "700", "0.34px"],
+    // Only its text size is its own. The height is the theme's for all controls.
+    textButton: ["48px", "15px", "22.5px", "500", "0.69px"],
+  },
 ];
 
 async function waitUntilUp(url: string) {
@@ -34,7 +49,14 @@ const CSP = "default-src 'self'; style-src 'self'; script-src 'self' 'unsafe-inl
 
 const browser = await chromium.launch();
 
-async function checkApp({ name, port, text, page: [light, dark] }: (typeof apps)[number]) {
+async function checkApp({
+  name,
+  port,
+  text,
+  page: [light, dark],
+  primary,
+  textButton,
+}: (typeof apps)[number]) {
   const bin = name === "next" ? ["next", "start", "-p"] : ["vite", "preview", "--port"];
   const server = spawn(`node_modules/.bin/${bin[0]}`, [...bin.slice(1), String(port)], {
     cwd: new URL(name, import.meta.url),
@@ -63,6 +85,16 @@ async function checkApp({ name, port, text, page: [light, dark] }: (typeof apps)
     assert.equal(await background(), light, `${name}: light page color`);
     const fontSize = await page.evaluate(() => getComputedStyle(document.body).fontSize);
     assert.equal(fontSize, text, `${name}: text size`);
+    const buttonLook = (button: Locator) =>
+      button.evaluate((element) => {
+        const style = getComputedStyle(element);
+        const { minHeight, fontSize: size, lineHeight, fontWeight, letterSpacing } = style;
+        return [minHeight, size, lineHeight, fontWeight, letterSpacing];
+      });
+    const logBook = page.getByRole("link", { name: "Log a Book" });
+    assert.deepEqual(await buttonLook(logBook), primary, `${name}: primary button`);
+    const clearBooks = page.getByRole("button", { name: "Clear Books" });
+    assert.deepEqual(await buttonLook(clearBooks), textButton, `${name}: text button`);
     if (name === "next") {
       // This one has global styles of its own, in a layer. They override Cubit's reset, not its components.
       const { margin, color } = await page.evaluate(() => {
