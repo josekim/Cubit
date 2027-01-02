@@ -33,11 +33,14 @@ export function CheckboxGroup({
   label,
   hint,
   error,
+  name,
   options,
   value,
   defaultValue,
+  onChange,
+  onBlur,
   disabled,
-  ...props
+  ref,
 }: CheckboxGroupProps) {
   const newId = useId();
   const id = ownId ?? newId;
@@ -51,13 +54,17 @@ export function CheckboxGroup({
       <Hint id={id} hint={hint} />
       <div className={optionsStyle}>
         {options.map((option) => (
+          // Each prop by name, because a form library may also pass `required`, which would be for every box.
           <CheckboxRow
-            {...props}
             key={option.value}
+            ref={ref}
+            name={name}
             label={option.label}
             value={option.value}
             checked={value?.includes(option.value)}
             defaultChecked={value ? undefined : defaultValue?.includes(option.value)}
+            onChange={onChange}
+            onBlur={onBlur}
             disabled={disabled === true || option.disabled}
             aria-invalid={invalid}
           />

@@ -3,6 +3,13 @@
 What changed for apps in each version. Before 1.0, a new middle number, such as 0.2.0, can need changes in
 your app. They're listed under **Breaking**. Anything being removed is under **Deprecated** first.
 
+## Unreleased
+
+### Fixed
+
+- `CheckboxGroup`: in React Hook Form with `progressive` on, a required group no longer makes every box
+  required.
+
 ## 0.2.0
 
 ### Breaking
