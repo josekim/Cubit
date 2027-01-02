@@ -3,7 +3,7 @@
 Run `pnpm check` before you finish. Run `pnpm check:examples` too if you changed the build, the
 tokens or a component.
 
-If only Chromium is installed, run `pnpm --filter cubit test --project unit --project "chromium*"`.
+If only Chromium is installed, run `pnpm --filter ./packages/cubit test --project unit --project "chromium*"`.
 
 If a story changed or you added one, run `pnpm test:visual --update`, which needs Docker, and look at
 every changed image and `.yml` file before you commit them. Never update them just to get a check to
@@ -64,7 +64,7 @@ pass: a change you can't explain is a bug.
   leaving out the label is a type error.
 - If it renders a native control, add it to the jsx-a11y `components` in `lint/index.js`, such as
   `Button: "button"`, so apps are told about a missing label.
-- Once a component replaces an HTML element, have `cubit/lint` reject that element and name the
+- Once a component replaces an HTML element, have `@cubit-design/react/lint` reject that element and name the
   component to use instead, in `REPLACEMENTS` in `lint/plugin.js`.
 - Set the height of anything you press with `control` or `control.compact`.
 - Never rely on color alone. Add text or an icon.

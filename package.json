@@ -10,12 +10,12 @@
     "typecheck": "tsc --noEmit",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "test": "pnpm --filter cubit test",
-    "test:visual": "pnpm --filter cubit test:visual",
-    "storybook": "pnpm --filter cubit storybook",
-    "build-storybook": "pnpm --filter cubit build-storybook",
-    "build": "pnpm --filter cubit build",
-    "check:examples": "pnpm build && pnpm --filter cubit size && pnpm --filter './examples/*' build && pnpm --filter './examples/*' typecheck && pnpm --filter './examples/*' lint && node examples/check.ts"
+    "test": "pnpm --filter ./packages/cubit test",
+    "test:visual": "pnpm --filter ./packages/cubit test:visual",
+    "storybook": "pnpm --filter ./packages/cubit storybook",
+    "build-storybook": "pnpm --filter ./packages/cubit build-storybook",
+    "build": "pnpm --filter ./packages/cubit build",
+    "check:examples": "pnpm build && pnpm --filter ./packages/cubit size && pnpm --filter './examples/*' build && pnpm --filter './examples/*' typecheck && pnpm --filter './examples/*' lint && node examples/check.ts"
   },
   "devDependencies": {
     "@oxlint/plugins": "^1.100.0",

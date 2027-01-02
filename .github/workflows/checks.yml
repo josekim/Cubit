@@ -5,6 +5,8 @@ on:
   # Also run on main, so a broken main is visible and its dependency cache is shared.
   push:
     branches: [main]
+  # release.yml runs these before it sends anything to npm.
+  workflow_call:
 
 env:
   NEXT_TELEMETRY_DISABLED: 1

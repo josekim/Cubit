@@ -32,7 +32,7 @@ importers:
 
   examples/next:
     dependencies:
-      cubit:
+      '@cubit-design/react':
         specifier: workspace:*
         version: link:../../packages/cubit
       next:
@@ -69,7 +69,7 @@ importers:
 
   examples/vite:
     dependencies:
-      cubit:
+      '@cubit-design/react':
         specifier: workspace:*
         version: link:../../packages/cubit
       react:
