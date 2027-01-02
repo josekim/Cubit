@@ -136,10 +136,8 @@ again.
 npm only trusts a workflow for a package that exists, so this reserves the name first. It uploads an
 empty package for approval, which you reject. Only npm's own `0.0.0-stage` placeholder stays.
 
-1. On npm, turn on [two-factor sign-in](https://docs.npmjs.com/configuring-two-factor-authentication) and
-   [create the free organization](https://docs.npmjs.com/creating-an-organization) `cubit-design`.
-   npm shows your account's email address to anyone who looks up the package. To keep yours private,
-   change it in [your profile](https://docs.npmjs.com/managing-your-profile-settings/) before the next step.
+1. npm shows your account's email address to anyone who looks up the package. To keep yours private,
+   change it in [your profile](https://docs.npmjs.com/managing-your-profile-settings/) first.
 2. In an empty folder:
 
    ```sh
