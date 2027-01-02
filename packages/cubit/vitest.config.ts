@@ -16,6 +16,10 @@ export default defineConfig({
       {
         // Runs every story in a real browser, once in light and once in dark, with accessibility
         // checks. A color can pass in one and fail in the other.
+        // Found too late otherwise, which reloads the page in the middle of a test.
+        optimizeDeps: {
+          include: ["dialog", "menu", "select", "toast"].map((part) => `@base-ui/react/${part}`),
+        },
         plugins: [storybookTest({ configDir: new URL(".storybook", import.meta.url).pathname })],
         test: {
           name: "stories",

@@ -12,7 +12,7 @@ import { build } from "vite";
 const DEFAULT_BUDGET = 1500;
 
 /** For components that need more, such as a dialog, which brings its focus handling along. */
-const budgets: Record<string, number> = {};
+const budgets: Record<string, number> = { Dialog: 22_000 };
 
 /** For all of Cubit's CSS. An app that turns on Panda's `optimize` gets less than this. */
 const CSS_BUDGET = 5000;

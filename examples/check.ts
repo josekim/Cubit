@@ -58,7 +58,6 @@ async function checkApp({ name, port, text, page: [light, dark] }: (typeof apps)
     });
     await page.goto(url);
     await page.getByRole("heading", { level: 1 }).waitFor();
-    const focusedText = () => page.evaluate(() => document.activeElement?.textContent);
     const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
 
     assert.equal(await background(), light, `${name}: light page color`);
@@ -98,11 +97,17 @@ async function checkApp({ name, port, text, page: [light, dark] }: (typeof apps)
     await opener.focus();
     await page.keyboard.press("Enter");
     const dialog = page.getByRole("dialog", { name: "Clear all 12 books?" });
-    await dialog.waitFor();
-    assert.equal(await focusedText(), "Cancel", `${name}: a dialog starts on the safe choice`);
+    const focused = page.locator(":focus");
+    // Fails here if a dialog doesn't start on the safe choice.
+    await dialog.getByRole("button", { name: "Cancel" }).and(focused).waitFor();
+    for (const key of ["Tab", "Tab", "Tab", "Shift+Tab", "Shift+Tab"]) {
+      await page.keyboard.press(key);
+      assert.equal(await dialog.locator(":focus").count(), 1, `${name}: ${key} stays inside`);
+    }
     await page.keyboard.press("Escape");
     await dialog.waitFor({ state: "detached" });
-    assert.equal(await focusedText(), "Clear Books", `${name}: closing a dialog returns focus`);
+    // Fails here if closing a dialog doesn't return focus.
+    await opener.and(focused).waitFor();
 
     assert.deepEqual(violations, [], `${name}: works with a strict content security policy`);
     process.stdout.write(`✓ ${name}\n`);

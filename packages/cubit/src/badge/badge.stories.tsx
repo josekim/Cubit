@@ -1,5 +1,5 @@
-import preview from "../.storybook/preview";
-import { styled } from "../styled-system/jsx/index.js";
+import preview from "../../.storybook/preview";
+import { styled } from "../../styled-system/jsx/index.js";
 import { Badge } from "./badge.tsx";
 
 const meta = preview.meta({ title: "Badge", component: Badge });

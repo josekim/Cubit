@@ -1,5 +1,5 @@
 import { expect } from "storybook/test";
-import preview from "../.storybook/preview";
+import preview from "../../.storybook/preview";
 import { Progress } from "./progress.tsx";
 
 const meta = preview.meta({ title: "Progress", component: Progress });

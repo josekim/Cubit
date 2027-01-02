@@ -73,7 +73,7 @@ export default defineConfig({
   overrides: [
     {
       // The components that the rule points to.
-      files: ["packages/cubit/src/{button,dialog,progress}.tsx"],
+      files: ["packages/cubit/src/{button,progress}/{button,progress}.tsx"],
       rules: { "cubit/prefer-component": "off" },
     },
     {

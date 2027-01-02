@@ -1,11 +1,11 @@
 import { expect } from "storybook/test";
-import preview from "../.storybook/preview";
-import { styled } from "../styled-system/jsx/index.js";
-import { Badge } from "./badge.tsx";
-import { ButtonLink } from "./button-link.tsx";
-import { Button } from "./button.tsx";
+import preview from "../../.storybook/preview";
+import { styled } from "../../styled-system/jsx/index.js";
+import { Badge } from "../badge/badge.tsx";
+import { ButtonLink } from "../button-link/button-link.tsx";
+import { Button } from "../button/button.tsx";
 import { Card } from "./card.tsx";
-import { Progress } from "./progress.tsx";
+import { Progress } from "../progress/progress.tsx";
 
 const meta = preview.meta({ title: "Card", component: Card });
 

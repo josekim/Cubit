@@ -1,5 +1,5 @@
 import { expect } from "storybook/test";
-import preview from "../.storybook/preview";
+import preview from "../../.storybook/preview";
 import { ButtonLink } from "./button-link.tsx";
 
 const meta = preview.meta({ title: "ButtonLink", component: ButtonLink });
