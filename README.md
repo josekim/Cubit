@@ -73,6 +73,18 @@ without a reload: `<ButtonLink as={Link} href="/log">`.
 Automatic checks find only part of the problems. Try each new component with a keyboard and a screen
 reader too.
 
+## Spacing
+
+Spacing tokens are plain names, as in Panda, so `p: "4"` is 16px and not 4. They're in rem, so they grow
+with the reader's text size. These are the pixels at the usual size:
+
+| Token  | `0` | `0.5` | `1` | `1.5` | `2` | `2.5` | `3` | `3.5` | `4` | `6` | `8` | `12` | `16` |
+| ------ | --- | ----- | --- | ----- | --- | ----- | --- | ----- | --- | --- | --- | ---- | ---- |
+| Pixels | 0   | 2     | 4   | 6     | 8   | 10    | 12  | 14    | 16  | 24  | 32  | 48   | 64   |
+
+The missing steps, such as `5`, are left out on purpose, to keep spacing consistent. The type check rejects
+them, and raw values like `"20px"` too.
+
 ## Using Cubit in an app
 
 [`examples/next`](examples/next) and [`examples/vite`](examples/vite) are complete, small setups. In
@@ -98,6 +110,9 @@ export default defineConfig({
   presets: [createTheme({ colors: { focus: { light: "#5f25b0", dark: "#d0b2ff" } } })],
 });
 ```
+
+`createTheme` can also change the bar in `Progress`: its height, outline, rounded ends and whether it
+slides. It warns when a bar without an outline is too hard to see.
 
 An app that only has a light look sets `data-theme="light"` on `<html>`, so that dark mode doesn't mix in.
 
