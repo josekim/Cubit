@@ -64,7 +64,7 @@ pass: a change you can't explain is a bug.
   leaving out the label is a type error.
 - If it renders a native control, add it to the jsx-a11y `components` in `lint/index.js`, such as
   `Button: "button"`, so apps are told about a missing label.
-- Once a component replaces an HTML element, have `@josekim/cubit/lint` reject that element and name the
+- Once a component replaces an HTML element, have `@cubit-design/react/lint` reject that element and name the
   component to use instead, in `REPLACEMENTS` in `lint/plugin.js`.
 - Set the height of anything you press with `control` or `control.compact`.
 - Never rely on color alone. Add text or an icon.

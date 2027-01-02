@@ -4,7 +4,7 @@ A personal React design system, built on [Panda CSS](https://panda-css.com). It 
 themes, accessibility rules and its first components.
 
 ```sh
-pnpm add @josekim/cubit
+pnpm add @cubit-design/react
 pnpm add -D @pandacss/dev oxlint
 ```
 

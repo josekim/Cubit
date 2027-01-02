@@ -48,14 +48,14 @@ async function bundle(code: string) {
 const components = Object.keys(await import(new URL("../dist/index.js", import.meta.url).href));
 let failed = false;
 
-const unused = await bundle(`import { ${components.join(", ")} } from "@josekim/cubit";`);
+const unused = await bundle(`import { ${components.join(", ")} } from "@cubit-design/react";`);
 if (unused.trim() !== "") {
   console.error("Importing Cubit without using it should add nothing, but it added:\n", unused);
   failed = true;
 }
 
 for (const name of components) {
-  const size = gzipSync(await bundle(`export { ${name} } from "@josekim/cubit";`)).length;
+  const size = gzipSync(await bundle(`export { ${name} } from "@cubit-design/react";`)).length;
   const budget = budgets[name] ?? DEFAULT_BUDGET;
   const over = size > budget;
   failed ||= over;

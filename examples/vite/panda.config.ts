@@ -1,8 +1,8 @@
 import { defineConfig } from "@pandacss/dev";
-import { createTheme } from "@josekim/cubit/theme";
+import { createTheme } from "@cubit-design/react/theme";
 
 export default defineConfig({
-  designSystem: "@josekim/cubit",
+  designSystem: "@cubit-design/react",
   // This app has its own look. The build warns if its colors are too hard to read.
   presets: [
     createTheme({

@@ -1,4 +1,4 @@
-import cubit from "@josekim/cubit/lint";
+import cubit from "@cubit-design/react/lint";
 import { defineConfig } from "oxlint";
 
 export default defineConfig({ extends: [cubit], settings: cubit.settings });

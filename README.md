@@ -78,10 +78,10 @@ reader too.
 [`examples/next`](examples/next) and [`examples/vite`](examples/vite) are complete, small setups. In
 short:
 
-1. Install it with `pnpm add @josekim/cubit` and `pnpm add -D @pandacss/dev oxlint`.
-2. Set `designSystem: "@josekim/cubit"` in `panda.config.ts`, and add Panda's PostCSS or Vite plugin.
+1. Install it with `pnpm add @cubit-design/react` and `pnpm add -D @pandacss/dev oxlint`.
+2. Set `designSystem: "@cubit-design/react"` in `panda.config.ts`, and add Panda's PostCSS or Vite plugin.
 3. Put `@layer reset, base, tokens, recipes, utilities;` in the main CSS file.
-4. Extend `@josekim/cubit/lint` in `oxlint.config.ts`.
+4. Extend `@cubit-design/react/lint` in `oxlint.config.ts`.
 5. Run `tsc` and `oxlint` in CI, because a Vite build checks neither.
 
 The default look is warm neutrals, near-black buttons and big rounded panels, in Archivo. Cubit
@@ -92,10 +92,10 @@ For its own look, an app passes its colors, fonts, text sizes, control heights a
 Cubit's value. See [the Vite example](examples/vite/panda.config.ts).
 
 ```ts
-import { createTheme } from "@josekim/cubit/theme";
+import { createTheme } from "@cubit-design/react/theme";
 
 export default defineConfig({
-  designSystem: "@josekim/cubit",
+  designSystem: "@cubit-design/react",
   presets: [createTheme({ colors: { focus: { light: "#5f25b0", dark: "#d0b2ff" } } })],
 });
 ```
@@ -103,10 +103,17 @@ export default defineConfig({
 An app that only has a light look sets `data-theme="light"` on `<html>`, so that dark mode doesn't mix in.
 
 An app that already has global styles moves them into a layer, or they override Cubit's: a plain
-`button { color: inherit }` beats every color Cubit sets on a button.
+`button { color: inherit }` beats every color Cubit sets on a button. Keep the layer order in a file of
+its own and import it first. In one file, Next.js moves `app` to the front, where Cubit's reset overrides it.
 
 ```css
+/* cubit.css */
 @layer reset, base, app, tokens, recipes, utilities;
+```
+
+```css
+/* globals.css, the main CSS file */
+@import "./cubit.css";
 @import "./app.css" layer(app);
 ```
 
@@ -129,12 +136,15 @@ again.
 npm only trusts a workflow for a package that exists, so this reserves the name first. It uploads an
 empty package for approval, which you reject. Only npm's own `0.0.0-stage` placeholder stays.
 
-1. Turn on [two-factor sign-in](https://docs.npmjs.com/configuring-two-factor-authentication) on npm.
+1. On npm, turn on [two-factor sign-in](https://docs.npmjs.com/configuring-two-factor-authentication) and
+   [create the free organization](https://docs.npmjs.com/creating-an-organization) `cubit-design`.
+   npm shows your account's email address to anyone who looks up the package. To keep yours private,
+   change it in [your profile](https://docs.npmjs.com/managing-your-profile-settings/) before the next step.
 2. In an empty folder:
 
    ```sh
    npm init -y
-   npm pkg set name=@josekim/cubit version=0.0.0
+   npm pkg set name=@cubit-design/react version=0.0.0
    npx npm@11.21.3 login
    npx npm@11.21.3 stage publish --access public
    ```
