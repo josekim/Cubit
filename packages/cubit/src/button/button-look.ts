@@ -1,4 +1,4 @@
-import { css } from "../styled-system/css/index.js";
+import { css } from "../../styled-system/css/index.js";
 
 const base = css({
   display: "inline-flex",

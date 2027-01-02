@@ -1,7 +1,7 @@
 import type { ComponentProps } from "react";
 import { renderToString } from "react-dom/server";
 import { expect, expectTypeOf, test } from "vitest";
-import { ButtonLink, type ButtonLinkProps } from "./button-link.tsx";
+import { ButtonLink, type ButtonLinkProps } from "../button-link/button-link.tsx";
 import { Button } from "./button.tsx";
 
 test("a busy or disabled button can't send its form", () => {

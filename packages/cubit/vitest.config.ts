@@ -12,6 +12,9 @@ const visual = process.env.VISUAL === "true";
 // WebKit is the engine inside Safari, but it isn't Safari itself.
 const browsers = ["chromium", "firefox", "webkit"] as const;
 
+// Found too late otherwise, which reloads the page in the middle of a test.
+const baseUi = ["dialog", "menu", "select", "toast"].map((part) => `@base-ui/react/${part}`);
+
 // Playwright's list, because the one built into Vitest misses the name of a progress bar.
 const readAloud: BrowserCommand<[], Promise<string>> = ({ iframe }) =>
   iframe.locator("body").ariaSnapshot();
@@ -37,6 +40,7 @@ export default defineConfig({
       {
         // Uses real key presses and clicks. The ones in stories are simulated with JavaScript, which
         // skips what the browser does by itself, such as closing a dialog on Escape.
+        optimizeDeps: { include: baseUi },
         plugins: [panda({ configPath: ".storybook/panda.config.ts", codegen: false })],
         test: {
           name: "input",
@@ -53,6 +57,7 @@ export default defineConfig({
       {
         // Runs every story in each browser, once in light and once in dark, with accessibility
         // checks. A color can pass in one and fail in the other.
+        optimizeDeps: { include: baseUi },
         plugins: [storybookTest({ configDir: new URL(".storybook", import.meta.url).pathname })],
         test: {
           name: "stories",

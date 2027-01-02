@@ -1,6 +1,6 @@
 import type { ComponentProps, ElementType, JSXElementConstructor } from "react";
-import { type ButtonLook, buttonLook } from "./button-look.ts";
-import type { RootProps } from "./props.ts";
+import { type ButtonLook, buttonLook } from "../button/button-look.ts";
+import type { RootProps } from "../props.ts";
 
 /** A plain link, or a component that renders one and takes the same kind of props. */
 type LinkElement = "a" | JSXElementConstructor<{ href: string; className?: string }>;

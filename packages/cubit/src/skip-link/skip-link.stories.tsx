@@ -1,6 +1,6 @@
 import { expect } from "storybook/test";
-import preview from "../.storybook/preview";
-import { styled } from "../styled-system/jsx/index.js";
+import preview from "../../.storybook/preview";
+import { styled } from "../../styled-system/jsx/index.js";
 import { SkipLink } from "./skip-link.tsx";
 
 const meta = preview.meta({ title: "SkipLink", component: SkipLink });

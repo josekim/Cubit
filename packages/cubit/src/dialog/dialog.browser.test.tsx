@@ -2,8 +2,8 @@ import { useState } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import "../.storybook/preview.css";
-import { Button } from "./button.tsx";
+import "../../.storybook/preview.css";
+import { Button } from "../button/button.tsx";
 import { Dialog } from "./dialog.tsx";
 
 let root: Root;
@@ -56,13 +56,14 @@ test("Escape closes it once and puts focus back", async () => {
 });
 
 test("Tab never reaches the page behind it", async () => {
+  await expect.element(button("Behind")).toBeVisible();
+  const behind = [button("Delete Library").element(), button("Behind").element()];
   await userEvent.click(button("Delete Library"));
   await expect.element(button("Cancel")).toHaveFocus();
   await userEvent.tab();
   await expect.element(button("Delete")).toHaveFocus();
 
   // Past the last button, focus may leave for the browser's own controls, but not for the page.
-  const behind = [button("Delete Library").element(), button("Behind").element()];
   for (let press = 0; press < 4; press++) {
     await userEvent.tab();
     expect(behind).not.toContain(document.activeElement);

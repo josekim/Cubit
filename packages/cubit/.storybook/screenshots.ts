@@ -7,7 +7,7 @@ afterEach(async ({ task }) => {
 
   // Only as tall as the story, with room for focus rings. A dialog covers the whole window.
   const style = document.createElement("style");
-  style.textContent = document.querySelector("dialog[open]")
+  style.textContent = document.querySelector("[role=dialog]")
     ? "html { height: 100vh !important; overflow: hidden }"
     : `html { height: auto !important; min-height: 96px !important; padding: 16px !important }
        body { height: auto !important; min-height: 0 !important }`;

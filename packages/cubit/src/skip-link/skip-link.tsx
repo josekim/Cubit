@@ -1,5 +1,5 @@
-import { css } from "../styled-system/css/index.js";
-import type { RootProps } from "./props.ts";
+import { css } from "../../styled-system/css/index.js";
+import type { RootProps } from "../props.ts";
 
 const root = css({
   position: "fixed",

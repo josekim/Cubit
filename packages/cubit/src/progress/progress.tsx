@@ -1,6 +1,6 @@
 import { useId } from "react";
-import { css } from "../styled-system/css/index.js";
-import type { RootProps } from "./props.ts";
+import { css } from "../../styled-system/css/index.js";
+import type { RootProps } from "../props.ts";
 
 const root = css({ display: "flex", flexDirection: "column", gap: "2", color: "text" });
 const row = css({ display: "flex", justifyContent: "space-between", gap: "4" });

@@ -1,0 +1,8 @@
+- region "Notifications"
+- dialog "Edit this book":
+  - heading "Edit this book" [level=2]
+  - button "More Actions"
+  - combobox "Shelf": Pick a Shelf
+  - button "Save Book"
+  - button "Delete Book"
+  - button "Close"

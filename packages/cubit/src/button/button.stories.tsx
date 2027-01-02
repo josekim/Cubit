@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { expect, fn } from "storybook/test";
-import preview from "../.storybook/preview";
-import { styled } from "../styled-system/jsx/index.js";
+import preview from "../../.storybook/preview";
+import { styled } from "../../styled-system/jsx/index.js";
 import { Button } from "./button.tsx";
 
 const meta = preview.meta({ title: "Button", component: Button });

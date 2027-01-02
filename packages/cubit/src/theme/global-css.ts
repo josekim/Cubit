@@ -26,9 +26,6 @@ export const globalCss = defineGlobalStyles({
     outlineOffset: "[2px]",
   },
 
-  // The page behind an open dialog stays put.
-  ":root:has(dialog:modal)": { overflow: "hidden" },
-
   // Keeps the focused element out from under a sticky header.
   ":target, :focus-visible": { scrollMarginBlock: "16" },
 

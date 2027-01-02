@@ -1,6 +1,6 @@
-import { css } from "../styled-system/css/index.js";
+import { css } from "../../styled-system/css/index.js";
 import { type ButtonLook, buttonLook } from "./button-look.ts";
-import type { RootProps } from "./props.ts";
+import type { RootProps } from "../props.ts";
 
 const announcement = css({ srOnly: true });
 
