@@ -1,5 +1,5 @@
-import { Badge, ButtonLink, Card, Progress, SkipLink } from "cubit";
-import { Stack, styled } from "cubit/jsx";
+import { Badge, ButtonLink, Card, Progress, SkipLink } from "@cubit-design/react";
+import { Stack, styled } from "@cubit-design/react/jsx";
 import Link from "next/link";
 import { GoalDialog } from "./goal-dialog";
 

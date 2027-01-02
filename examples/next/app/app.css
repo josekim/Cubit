@@ -1,0 +1,8 @@
+/* Stands in for the global styles an app already has. ../../check.ts looks at both rules. */
+h1 {
+  margin-bottom: 8px;
+}
+
+a {
+  color: red;
+}

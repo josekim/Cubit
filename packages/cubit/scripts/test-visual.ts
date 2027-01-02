@@ -23,7 +23,7 @@ const script = `
   pnpm install --frozen-lockfile --store-dir /store
   ${update ? "rm -rf packages/cubit/screenshots packages/cubit/screen-reader" : ""}
   status=0
-  pnpm --filter cubit exec vitest run ${update ? "--update" : ""} || status=$?
+  pnpm --filter ./packages/cubit exec vitest run ${update ? "--update" : ""} || status=$?
   save() {
     rm -rf "/repo/packages/cubit/$1"
     if [ -d "packages/cubit/$1" ]; then

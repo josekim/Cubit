@@ -63,6 +63,15 @@ async function checkApp({ name, port, text, page: [light, dark] }: (typeof apps)
     assert.equal(await background(), light, `${name}: light page color`);
     const fontSize = await page.evaluate(() => getComputedStyle(document.body).fontSize);
     assert.equal(fontSize, text, `${name}: text size`);
+    if (name === "next") {
+      // This one has global styles of its own, in a layer. They override Cubit's reset, not its components.
+      const { margin, color } = await page.evaluate(() => {
+        const style = (selector: string) => getComputedStyle(document.querySelector(selector)!);
+        return { margin: style("h1").marginBottom, color: style("a[href='/#main']").color };
+      });
+      assert.equal(margin, "8px", "next: the app's own styles override the reset");
+      assert.notEqual(color, "rgb(255, 0, 0)", "next: the app's own styles don't restyle Cubit");
+    }
     await page.emulateMedia({ colorScheme: "dark" });
     assert.equal(await background(), dark, `${name}: dark page color follows the device`);
     await page.evaluate(() => {
