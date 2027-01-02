@@ -1,0 +1,4 @@
+- text: Pages
+- paragraph: Count the ones with text.
+- spinbutton "Pages" [invalid]: "0"
+- alert: Enter a number of 1 or more.

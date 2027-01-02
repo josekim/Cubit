@@ -1,0 +1,4 @@
+- checkbox "Remind me by email" [checked] [disabled]
+- text: Remind me by email
+- checkbox "Remind me by text" [disabled]
+- text: Remind me by text

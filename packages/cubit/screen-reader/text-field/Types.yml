@@ -1,0 +1,9 @@
+- text: Title
+- textbox "Title": The Hobbit
+- text: Pages
+- spinbutton "Pages": "310"
+- text: Finished on
+- textbox "Finished on": 2027-01-15
+- text: Your email
+- textbox "Your email":
+  - /placeholder: name@example.com

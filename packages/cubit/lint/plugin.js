@@ -25,7 +25,30 @@ const REPLACEMENTS = new Map([
   ["button", "Button"],
   ["dialog", "Dialog"],
   ["progress", "Progress"],
+  ["select", "Select"],
+  ["textarea", "TextArea"],
 ]);
+
+// By type. The ones left out, such as `hidden`, `radio` and `range`, have no component.
+const INPUT_REPLACEMENTS = new Map([
+  ["checkbox", "Checkbox"],
+  ...["date", "email", "number", "password", "search", "tel", "text", "time", "url"].map(
+    (type) => /** @type {const} */ ([type, "TextField"]),
+  ),
+]);
+
+/**
+ * Nothing when the type is only known while the app runs.
+ * @param {any} node
+ */
+function replacementForInput(node) {
+  if (node.attributes.some((/** @type {any} */ { type }) => type === "JSXSpreadAttribute")) {
+    return undefined;
+  }
+  const type = node.attributes.find((/** @type {any} */ { name }) => name.name === "type");
+  const types = type ? valuesIn(type.value).map(({ text }) => text) : ["text"];
+  return types.length === 1 ? INPUT_REPLACEMENTS.get(types[0] ?? "") : undefined;
+}
 
 /** @param {any} node */
 function keyName(node) {
@@ -80,7 +103,8 @@ export default {
           /** @param {any} node */
           JSXOpeningElement(node) {
             const element = node.name.type === "JSXIdentifier" ? node.name.name : "";
-            const component = REPLACEMENTS.get(element);
+            const component =
+              element === "input" ? replacementForInput(node) : REPLACEMENTS.get(element);
             if (component) {
               context.report({
                 node: node.name,

@@ -1,0 +1,3 @@
+- text: Emails, separated by commas
+- textbox "Emails, separated by commas" [invalid]: ana@example.com, ben
+- alert: “ben” isn't a full email address.

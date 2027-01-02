@@ -15,7 +15,7 @@ const DEFAULT_BUDGET = 1500;
 const budgets: Record<string, number> = { Dialog: 22_000 };
 
 /** For all of Cubit's CSS. An app that turns on Panda's `optimize` gets less than this. */
-const CSS_BUDGET = 5000;
+const CSS_BUDGET = 6000;
 
 const ENTRY = "virtual:size-check";
 

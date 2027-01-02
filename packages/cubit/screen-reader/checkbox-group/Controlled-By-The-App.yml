@@ -1,0 +1,9 @@
+- group "Reading days":
+  - text: Reading days
+  - checkbox "Monday"
+  - text: Monday
+  - checkbox "Tuesday"
+  - text: Tuesday
+  - checkbox "Wednesday" [checked]
+  - text: Wednesday
+- paragraph: "Picked: 3"

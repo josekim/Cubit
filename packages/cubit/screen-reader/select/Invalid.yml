@@ -1,0 +1,6 @@
+- text: Shelf
+- combobox "Shelf" [invalid]:
+  - option "Pick one" [selected]
+  - option "History"
+  - option "Poetry"
+- alert: Pick a shelf.

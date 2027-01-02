@@ -1,0 +1,4 @@
+- text: Shelf
+- combobox "Shelf":
+  - option "History"
+  - option "Poetry" [selected]

@@ -7,6 +7,11 @@ your app. They're listed under **Breaking**. Anything being removed is under **D
 
 ### Added
 
+- Form fields with a visible label, a hint and an error: `TextField`, `TextArea`, `Select`, `Checkbox` and
+  `CheckboxGroup`. They work in a plain form, in React Hook Form and in TanStack Form.
+- `ErrorMessage` says what went wrong with a form or a row, and screen readers read it out.
+- Lint asks for these instead of `<input>`, `<select>` and `<textarea>`. Inputs without a component, such as
+  `type="hidden"` and `type="range"`, are fine.
 - The supported browsers are now fixed: Chrome and Edge 111, Safari 16.4 and Firefox 128, or newer.
 - Lint warns about tokens that will be removed.
 - `createTheme` warns when `controlHeight.default` is under 44px, which is too small to tap.

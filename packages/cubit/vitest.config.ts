@@ -14,6 +14,7 @@ const browsers = ["chromium", "firefox", "webkit"] as const;
 
 // Found too late otherwise, which reloads the page in the middle of a test.
 const baseUi = ["dialog", "menu", "select", "toast"].map((part) => `@base-ui/react/${part}`);
+const formLibraries = ["@tanstack/react-form", "react-hook-form"];
 
 // Playwright's list, because the one built into Vitest misses the name of a progress bar.
 const readAloud: BrowserCommand<[], Promise<string>> = ({ iframe }) =>
@@ -40,7 +41,7 @@ export default defineConfig({
       {
         // Uses real key presses and clicks. The ones in stories are simulated with JavaScript, which
         // skips what the browser does by itself, such as closing a dialog on Escape.
-        optimizeDeps: { include: baseUi },
+        optimizeDeps: { include: [...baseUi, ...formLibraries] },
         plugins: [panda({ configPath: ".storybook/panda.config.ts", codegen: false })],
         test: {
           name: "input",

@@ -53,18 +53,52 @@ sideways or a control is smaller than 44px.
 
 ## Components
 
-| To…                                             | Use          | Instead, for…                                       |
-| ----------------------------------------------- | ------------ | --------------------------------------------------- |
-| start an action on this page                    | `Button`     | going to another page: `ButtonLink`                 |
-| go to another page as the main next step        | `ButtonLink` | a link within a sentence: a normal `<a>`            |
-| group one item or a few related facts           | `Card`       | many similar records: a list                        |
-| show how far along something is                 | `Progress`   | one button's action: `Button` with `pending`        |
-| label something with a short status or category | `Badge`      | something to press: `Button`                        |
-| ask for a decision or a short task              | `Dialog`     | anything that can be undone: do it, then offer Undo |
-| let keyboard users skip the navigation          | `SkipLink`   | other links: a normal `<a>`                         |
+| To…                                             | Use             | Instead, for…                                       |
+| ----------------------------------------------- | --------------- | --------------------------------------------------- |
+| start an action on this page                    | `Button`        | going to another page: `ButtonLink`                 |
+| go to another page as the main next step        | `ButtonLink`    | a link within a sentence: a normal `<a>`            |
+| group one item or a few related facts           | `Card`          | many similar records: a list                        |
+| show how far along something is                 | `Progress`      | one button's action: `Button` with `pending`        |
+| label something with a short status or category | `Badge`         | something to press: `Button`                        |
+| ask for a decision or a short task              | `Dialog`        | anything that can be undone: do it, then offer Undo |
+| ask for something short, a number or a date     | `TextField`     | more than one line: `TextArea`                      |
+| ask for a message or a list                     | `TextArea`      | one line: `TextField`                               |
+| pick one thing from a list                      | `Select`        | several: `CheckboxGroup`                            |
+| turn one thing on or off                        | `Checkbox`      | several that answer one question: `CheckboxGroup`   |
+| ask one question with several answers           | `CheckboxGroup` | a single box: `Checkbox`                            |
+| say what went wrong with a form or a row        | `ErrorMessage`  | one field: its `error` prop                         |
+| let keyboard users skip the navigation          | `SkipLink`      | other links: a normal `<a>`                         |
 
 `pnpm storybook` shows each one in all its states. `ButtonLink` takes your router's link, so pages change
 without a reload: `<ButtonLink as={Link} href="/log">`.
+
+### Forms
+
+Every field takes a visible `label`, and can take a `hint` and an `error`. Screen readers read the hint
+along with the field, and the error as soon as it appears.
+
+```tsx
+<form action={saveBook}>
+  <TextField label="Title" name="title" required />
+  <TextField label="Pages" name="pages" type="number" min={1} />
+  <Select label="Book" name="book">
+    <optgroup label="Novels">
+      <option value="emma">Emma</option>
+    </optgroup>
+  </Select>
+  <CheckboxGroup label="Days" name="day" options={[{ value: "1", label: "Monday" }]} />
+  <Button type="submit">Save Book</Button>
+  {error && <ErrorMessage>{error}</ErrorMessage>}
+</form>
+```
+
+They are the browser's own controls, so they work in a plain form, in server components and with any form
+library. Cubit's tests fill in the same form with each of these:
+
+- **React Hook Form:** `<TextField label="Title" error={errors.title?.message} {...register("title")} />`
+- **TanStack Form:** pass `name`, `value`, `onChange` and `onBlur` from the field. It doesn't move focus to
+  the first field with an error by itself. Do that in `onSubmitInvalid`, as in
+  [the test](packages/cubit/src/field/forms.browser.test.tsx).
 
 ## What Cubit takes care of
 

@@ -118,6 +118,18 @@ async function checkApp({ name, port, text, page: [light, dark] }: (typeof apps)
     // Fails here if closing a dialog doesn't return focus.
     await opener.and(focused).waitFor();
 
+    // The fields keep Cubit's look and can be found by their labels.
+    await page.getByLabel("Title").fill("Emma");
+    await page.getByLabel("Shelf").selectOption("Mystery");
+    await page.getByText("Show it to friends").click();
+    assert.ok(await page.getByLabel("Show it to friends").isChecked(), `${name}: checks the box`);
+    const { appearance, height } = await page.getByLabel("Title").evaluate((field) => ({
+      appearance: getComputedStyle(field).appearance,
+      height: field.getBoundingClientRect().height,
+    }));
+    assert.equal(appearance, "none", `${name}: fields are styled`);
+    assert.ok(height >= 44, `${name}: fields are tall enough to tap`);
+
     assert.deepEqual(violations, [], `${name}: works with a strict content security policy`);
     process.stdout.write(`✓ ${name}\n`);
   } finally {
