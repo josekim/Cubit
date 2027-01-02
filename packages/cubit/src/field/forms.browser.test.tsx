@@ -240,6 +240,32 @@ test.each([
   await expect.element(alerts).not.toBeInTheDocument();
 });
 
+function ProgressiveForm() {
+  const { register } = useForm<Pick<Book, "days">>({
+    defaultValues: { days: [] },
+    progressive: true,
+  });
+  return (
+    <form>
+      <CheckboxGroup
+        label="Days"
+        options={days}
+        {...register("days", { required: "Pick a day." })}
+      />
+    </form>
+  );
+}
+
+test("a required group doesn't make every box required", async () => {
+  show(<ProgressiveForm />);
+  const monday = page.getByRole("checkbox", { name: "Monday" });
+  // Only then does React Hook Form know its rules, and pass them on as attributes.
+  await userEvent.click(monday);
+  await expect.element(monday).toBeChecked();
+  await expect.element(monday).not.toBeRequired();
+  await expect.element(page.getByRole("checkbox", { name: "Tuesday" })).not.toBeRequired();
+});
+
 const received = vi.fn<(entries: [string, FormDataEntryValue][]) => void>();
 
 function PlainForm() {
